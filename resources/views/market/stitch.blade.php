@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     {{-- Keep this version aligned with visual asset releases; deploy archives normalize file mtimes. --}}
-    <link rel="stylesheet" href="{{ asset('templates/marketplace/stitch.css') }}?v=20261128-2">
+    <link rel="stylesheet" href="{{ asset('templates/marketplace/stitch.css') }}?v=20261128-3">
 @endpush
 
 @section('content')
