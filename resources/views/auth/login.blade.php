@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&amp;family=Raleway:wght@400;500;600;700&amp;family=Reddit+Mono:wght@400;500&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=block">
-    <link rel="stylesheet" href="{{ asset('storefront/auth.css') }}?v=20261128-1">
+    <link rel="stylesheet" href="{{ asset('storefront/auth.css') }}?v=20261128-2">
 @endpush
 
 @section('content')
