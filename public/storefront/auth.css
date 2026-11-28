@@ -102,3 +102,190 @@ body.auth-page .auth-footer a:hover { text-decoration: underline; }
     body.auth-page .auth-card h2 { font-size: 34px; }
     body.auth-page .auth-footer { display: grid; }
 }
+
+/* Stitch login redesign --------------------------------------------------
+   This scope is intentionally separate from the shared auth rules so the
+   signup, password reset and verification screens keep their existing UI. */
+body.auth-login-design {
+    --login-bg: #fff8f6;
+    --login-surface: #fffdfd;
+    --login-ink: #251915;
+    --login-muted: #715f6b;
+    --login-plum: #5b2247;
+    --login-plum-deep: #3a1932;
+    --login-plum-soft: #7b3b59;
+    --login-gold: #c88a36;
+    --login-border: #dfc0d0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background:
+        radial-gradient(circle at 10% 12%, rgba(180, 67, 26, .06), transparent 34%),
+        radial-gradient(circle at 90% 84%, rgba(91, 34, 71, .07), transparent 38%),
+        repeating-linear-gradient(45deg, rgba(147, 44, 1, .014) 0 1px, transparent 1px 14px),
+        var(--login-bg);
+    color: var(--login-ink);
+    font-family: "Raleway", ui-sans-serif, system-ui, sans-serif;
+}
+
+body.auth-login-design .login-stitch-shell {
+    width: min(1120px, calc(100% - 48px));
+    min-height: min(862px, calc(100vh - 48px));
+    margin: 24px auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid rgba(223, 192, 208, .76);
+    border-radius: 24px;
+    background: var(--login-surface);
+    box-shadow: 0 30px 80px rgba(58, 25, 50, .14);
+    animation: login-stitch-enter 620ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+body.auth-login-design .login-stitch-editorial {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 720px;
+    overflow: hidden;
+    padding: 32px;
+    color: #fff;
+    background: linear-gradient(150deg, var(--login-plum-deep) 0%, var(--login-plum) 58%, var(--login-plum-soft) 100%);
+}
+
+body.auth-login-design .login-stitch-editorial > *:not(.login-stitch-ring) {
+    position: relative;
+    z-index: 1;
+}
+
+body.auth-login-design .login-stitch-ring {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 50%;
+}
+
+body.auth-login-design .login-stitch-ring-large { width: 360px; height: 360px; top: -150px; right: -165px; box-shadow: 0 0 0 28px rgba(255, 255, 255, .035), 0 0 0 58px rgba(255, 255, 255, .025); }
+body.auth-login-design .login-stitch-ring-small { width: 250px; height: 250px; top: -62px; right: -28px; border-color: rgba(200, 138, 54, .25); }
+
+body.auth-login-design .login-stitch-editorial-top {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+body.auth-login-design .login-stitch-brand { color: #fff; }
+body.auth-login-design .login-stitch-mark { width: 42px; height: 42px; border-color: rgba(200, 138, 54, .72); color: #f1d1a2; background: rgba(255, 255, 255, .04); font-family: "Bodoni Moda", Georgia, serif; font-size: 23px; }
+body.auth-login-design .login-stitch-brand strong { color: #fff; font-family: "Bodoni Moda", Georgia, serif; font-size: 19px; font-weight: 600; letter-spacing: .01em; line-height: 1; }
+body.auth-login-design .login-stitch-brand small { color: #dfc3d2; font-family: "Reddit Mono", ui-monospace, monospace; font-size: 9px; letter-spacing: .14em; }
+
+body.auth-login-design .login-stitch-copy { max-width: 405px; margin: 40px 0 0; }
+body.auth-login-design .login-stitch-copy .auth-overline { color: #f1d1a2; }
+body.auth-login-design .login-stitch-copy h1 { margin: 13px 0 12px; color: #fff; font-family: "Bodoni Moda", Georgia, serif; font-size: clamp(42px, 4.1vw, 58px); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+body.auth-login-design .login-stitch-copy > p:last-child { max-width: 390px; margin: 0; color: #eadce5; font-size: 14px; line-height: 1.65; }
+body.auth-login-design .login-stitch-benefits { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+body.auth-login-design .login-stitch-benefits li { display: flex; align-items: center; gap: 10px; color: #f6eaf1; font-size: 12px; line-height: 1.45; }
+body.auth-login-design .login-stitch-benefits li::before { width: 22px; height: 22px; display: grid; place-items: center; flex: 0 0 22px; content: "✓"; border-radius: 50%; background: rgba(255, 255, 255, .13); color: #f1c78f; font-weight: 700; }
+
+body.auth-login-design .login-stitch-lookbook { margin-top: 30px; }
+body.auth-login-design .login-stitch-lookbook-media { position: relative; height: 205px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .16); border-radius: 15px; background: rgba(255, 255, 255, .05); }
+body.auth-login-design .login-stitch-lookbook-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; animation: login-stitch-image-reveal 850ms cubic-bezier(.16, 1, .3, 1) both; }
+body.auth-login-design .login-stitch-lookbook-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(58, 25, 50, .82), rgba(58, 25, 50, .12) 70%, transparent); pointer-events: none; }
+body.auth-login-design .login-stitch-lookbook-card { position: absolute; right: 16px; bottom: 16px; left: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border: 1px solid rgba(223, 192, 208, .62); border-radius: 12px; background: rgba(255, 253, 253, .91); box-shadow: 0 12px 28px rgba(36, 24, 39, .17); color: var(--login-ink); backdrop-filter: blur(10px); }
+body.auth-login-design .login-stitch-lookbook-card > div:first-child { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+body.auth-login-design .login-stitch-showcase-label { display: inline-flex; align-items: center; gap: 6px; color: #932c01; font-family: "Reddit Mono", ui-monospace, monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+body.auth-login-design .login-stitch-showcase-label i { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--login-gold); }
+body.auth-login-design .login-stitch-lookbook-card strong { font-size: 13px; font-weight: 700; }
+body.auth-login-design .login-stitch-lookbook-card small { color: #715f6b; font-size: 10px; }
+body.auth-login-design .login-stitch-lookbook-stat { display: flex; align-items: flex-end; flex-direction: column; flex: 0 0 auto; }
+body.auth-login-design .login-stitch-lookbook-stat b { color: var(--login-plum); font-family: "Bodoni Moda", Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1; }
+body.auth-login-design .login-stitch-lookbook-stat span { margin-top: 4px; color: #715f6b; font-size: 10px; }
+
+body.auth-login-design .login-stitch-form-panel { align-self: stretch; width: auto; padding: 64px 58px; background: var(--login-surface); }
+body.auth-login-design .login-stitch-form-inner { width: min(100%, 430px); margin: auto; display: flex; flex-direction: column; gap: 26px; }
+body.auth-login-design .login-stitch-form-header { margin: 0; }
+body.auth-login-design .login-stitch-form-header .auth-overline { color: #a37e61; }
+body.auth-login-design .login-stitch-form-header h2 { margin: 10px 0 8px; color: var(--login-ink); font-family: "Bodoni Moda", Georgia, serif; font-size: clamp(34px, 4vw, 43px); font-weight: 500; letter-spacing: -.045em; line-height: 1.04; }
+body.auth-login-design .login-stitch-form-header .auth-card-intro { margin: 0; color: var(--login-muted); font-size: 13px; line-height: 1.6; }
+body.auth-login-design .login-stitch-role-picker { margin-top: -2px; }
+body.auth-login-design .login-stitch-role-track { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 4px; border: 1px solid var(--login-border); border-radius: 999px; background: #fff1ed; }
+body.auth-login-design .login-stitch-role-indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--login-plum); box-shadow: 0 4px 10px rgba(91, 34, 71, .18); transition: transform 240ms cubic-bezier(.34, 1.56, .64, 1); }
+body.auth-login-design .login-stitch-role-tab { position: relative; z-index: 1; min-height: 34px; padding: 7px 10px; border: 0; border-radius: 999px; color: #715f6b; background: transparent; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; transition: color 150ms ease, transform 150ms ease; }
+body.auth-login-design .login-stitch-role-tab:hover { color: var(--login-ink); }
+body.auth-login-design .login-stitch-role-tab.is-active { color: #fff; }
+body.auth-login-design .login-stitch-role-tab:focus-visible,
+body.auth-login-design .login-stitch-password-toggle:focus-visible,
+body.auth-login-design .login-stitch-submit:focus-visible { outline: 3px solid rgba(200, 138, 54, .46); outline-offset: 3px; }
+
+body.auth-login-design .login-stitch-form { display: grid; gap: 16px; }
+body.auth-login-design .login-stitch-field { display: grid; gap: 7px; color: #514451; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+body.auth-login-design .login-stitch-password-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+body.auth-login-design .login-stitch-password-label a { color: #932c01; font-size: 10px; font-weight: 700; text-decoration: none; }
+body.auth-login-design .login-stitch-password-label a:hover { text-decoration: underline; }
+body.auth-login-design .login-stitch-input-wrap { display: grid; grid-template-columns: 24px minmax(0, 1fr) 38px; align-items: center; min-height: 50px; border: 1px solid #dfc0d0; border-radius: 9px; background: #fff; transition: border-color 180ms ease, box-shadow 180ms ease; }
+body.auth-login-design .login-stitch-input-wrap:focus-within { border-color: #a56e8f; box-shadow: 0 0 0 4px rgba(165, 110, 143, .13); }
+body.auth-login-design .login-stitch-input-icon { margin-left: 12px; color: #9b8794; font-size: 18px; transition: color 180ms ease; }
+body.auth-login-design .login-stitch-input-wrap:focus-within .login-stitch-input-icon { color: #932c01; }
+body.auth-login-design .login-stitch-input-wrap input { width: 100%; min-height: 48px; padding: 0 10px; border: 0 !important; outline: 0; box-shadow: none !important; background: transparent !important; color: var(--login-ink); font: inherit; font-size: 13px; }
+body.auth-login-design .login-stitch-input-wrap input::placeholder { color: #9b8794; }
+body.auth-login-design .login-stitch-password-toggle { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; margin-right: 3px; padding: 0; border: 0; border-radius: 7px; color: #9b8794; background: transparent; cursor: pointer; }
+body.auth-login-design .login-stitch-password-toggle:hover { color: var(--login-ink); background: #ffe9e3; }
+body.auth-login-design .login-stitch-error { margin: -8px 0 0; color: #a22f3d; font-size: 11px; line-height: 1.45; }
+body.auth-login-design .login-stitch-remember { display: flex; align-items: center; gap: 8px; color: var(--login-muted); font-size: 12px; font-weight: 500; }
+body.auth-login-design .login-stitch-remember input { width: 16px; height: 16px; accent-color: var(--login-plum); }
+body.auth-login-design .login-stitch-submit { width: 100%; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 3px; padding: 12px 18px; border: 0; border-radius: 9px; color: #fff; background: var(--login-plum); box-shadow: 0 10px 24px rgba(91, 34, 71, .2); cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease; }
+body.auth-login-design .login-stitch-submit:hover { background: #702955; box-shadow: 0 14px 28px rgba(91, 34, 71, .25); transform: translateY(-1px); }
+body.auth-login-design .login-stitch-submit:disabled { cursor: wait; opacity: .82; transform: none; }
+body.auth-login-design .login-stitch-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding-top: 16px; border-top: 1px solid rgba(223, 192, 208, .76); color: var(--login-muted); font-size: 12px; }
+body.auth-login-design .login-stitch-footer a { display: inline-flex; align-items: center; gap: 4px; color: var(--login-plum); font-weight: 700; text-decoration: none; }
+body.auth-login-design .login-stitch-footer a:hover { color: #932c01; text-decoration: underline; }
+body.auth-login-design .login-stitch-footer .material-symbols-outlined { font-size: 15px; }
+body.auth-login-design .login-stitch-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+body.auth-login-design .auth-alert { margin: -8px 0 -4px; }
+
+@keyframes login-stitch-enter {
+    from { opacity: 0; transform: translateY(16px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes login-stitch-image-reveal {
+    from { opacity: 0; transform: scale(1.04); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.auth-login-design .login-stitch-shell,
+    body.auth-login-design .login-stitch-lookbook-media img { animation: none; }
+    body.auth-login-design .login-stitch-role-indicator,
+    body.auth-login-design .login-stitch-submit { transition: none; }
+}
+
+@media (max-width: 900px) {
+    body.auth-login-design .login-stitch-shell { width: min(620px, calc(100% - 28px)); min-height: 0; margin: 14px auto; grid-template-columns: 1fr; }
+    body.auth-login-design .login-stitch-editorial { min-height: 520px; padding: 28px; }
+    body.auth-login-design .login-stitch-copy { margin-top: 38px; }
+    body.auth-login-design .login-stitch-copy h1 { font-size: clamp(38px, 8vw, 50px); }
+    body.auth-login-design .login-stitch-lookbook-media { height: 190px; }
+    body.auth-login-design .login-stitch-form-panel { padding: 42px 30px 46px; }
+    body.auth-login-design .login-stitch-form-inner { max-width: 520px; }
+}
+
+@media (max-width: 520px) {
+    body.auth-login-design .login-stitch-shell { width: calc(100% - 18px); margin: 9px auto; border-radius: 17px; }
+    body.auth-login-design .login-stitch-editorial { min-height: 475px; padding: 23px; }
+    body.auth-login-design .login-stitch-editorial-top { gap: 20px; }
+    body.auth-login-design .login-stitch-copy { margin-top: 28px; }
+    body.auth-login-design .login-stitch-copy h1 { margin-top: 10px; font-size: 38px; }
+    body.auth-login-design .login-stitch-copy > p:last-child { font-size: 13px; }
+    body.auth-login-design .login-stitch-benefits { gap: 7px; }
+    body.auth-login-design .login-stitch-benefits li { font-size: 11px; }
+    body.auth-login-design .login-stitch-lookbook { margin-top: 22px; }
+    body.auth-login-design .login-stitch-lookbook-media { height: 170px; }
+    body.auth-login-design .login-stitch-lookbook-card { right: 10px; bottom: 10px; left: 10px; padding: 10px 12px; }
+    body.auth-login-design .login-stitch-lookbook-stat { display: none; }
+    body.auth-login-design .login-stitch-form-panel { padding: 34px 20px 36px; }
+    body.auth-login-design .login-stitch-form-inner { gap: 22px; }
+    body.auth-login-design .login-stitch-form-header h2 { font-size: 35px; }
+    body.auth-login-design .login-stitch-footer { align-items: flex-start; flex-direction: column; }
+}
