@@ -55,6 +55,8 @@ class Shop extends Model
 
     public const ETHNIC_PLUS_TEMPLATE = 'ethnic-plus-01';
 
+    public const DRESS_ATELIER_TEMPLATE = 'dress-01';
+
     /** @var array<string, string> */
     public const TEMPLATES = [
         self::DEFAULT_TEMPLATE => 'WholeMarket Classic',
@@ -76,6 +78,7 @@ class Shop extends Model
         self::AAROHI_TEMPLATE => 'AAROHI — Ethnic Fashion Boutique',
         self::SHREE_TEMPLATE => 'SHREE — Indian Ethnic Ready-to-Wear',
         self::ETHNIC_PLUS_TEMPLATE => 'Ethnic Plus — Imperial Couture',
+        self::DRESS_ATELIER_TEMPLATE => 'AAROHI Atelier — Quiet-Luxury Dress Boutique',
     ];
 
     /** @var array<string, array{label: string, description: string, badge: string, asset_path: string, hero_image: string, hero_heading: string, hero_emphasis: string}> */
@@ -251,6 +254,15 @@ class Shop extends Model
             'hero_heading' => 'Dress for the',
             'hero_emphasis' => 'moment.',
         ],
+        self::DRESS_ATELIER_TEMPLATE => [
+            'label' => 'AAROHI Atelier — Quiet-Luxury Dress Boutique',
+            'description' => 'A quiet-luxury atelier for Indian dresses, small-batch edits and confident wholesale sourcing.',
+            'badge' => 'AAROHI ATELIER',
+            'asset_path' => 'templates/dress-models',
+            'hero_image' => 'dress-01.jpg',
+            'hero_heading' => 'Dresses made for',
+            'hero_emphasis' => 'the moments they remember.',
+        ],
     ];
 
     /** @var array<string, 'sarees'|'dresses'> */
@@ -274,6 +286,7 @@ class Shop extends Model
         self::AAROHI_TEMPLATE => 'dresses',
         self::SHREE_TEMPLATE => 'dresses',
         self::ETHNIC_PLUS_TEMPLATE => 'dresses',
+        self::DRESS_ATELIER_TEMPLATE => 'dresses',
     ];
 
     protected $attributes = [
@@ -333,6 +346,7 @@ class Shop extends Model
                 self::AAROHI_TEMPLATE,
                 self::SHREE_TEMPLATE,
                 self::ETHNIC_PLUS_TEMPLATE,
+                self::DRESS_ATELIER_TEMPLATE,
             ],
             'wholesaler' => array_values(array_diff(array_keys(self::TEMPLATES), [
                 self::ROYAL_DRAPE_TEMPLATE,
@@ -372,6 +386,7 @@ class Shop extends Model
             self::AAROHI_TEMPLATE => 'shop.aarohi-01',
             self::SHREE_TEMPLATE => 'shop.shree-01',
             self::ETHNIC_PLUS_TEMPLATE => 'shop.ethnic-plus-01',
+            self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-01',
             default => 'shop.show',
         };
     }
@@ -393,6 +408,7 @@ class Shop extends Model
             self::AAROHI_TEMPLATE => 'shop.aarohi-01-product',
             self::SHREE_TEMPLATE => 'shop.shree-01-product',
             self::ETHNIC_PLUS_TEMPLATE => 'shop.ethnic-plus-01-product',
+            self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-01-product',
             default => 'shop.product',
         };
     }

@@ -1,16 +1,21 @@
 @extends('layouts.storefront')
 
-@section('body_class', 'aarohi-storefront')
+@section('body_class', 'aarohi-storefront '.(($template ?? '') === 'dress-01' ? 'dress-01-storefront' : ''))
 
 @push('styles')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="{{ asset('templates/aarohi-01/style.css') }}">
+    @if (($template ?? '') === 'dress-01')
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alata&family=Red+Hat+Mono:wght@400;500&display=swap">
+        <link rel="stylesheet" href="{{ asset('templates/dress-01/style.css') }}?v=20261129-1">
+    @endif
 @endpush
 
 @section('content')
     @php
+        $isDressAtelier = ($template ?? '') === 'dress-01';
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
         $dressFallbackImages = collect(range(1, 8))->map(fn (int $index): string => asset('templates/dress-models/dress-'.str_pad((string) $index, 2, '0', STR_PAD_LEFT).'.jpg'))->all();
@@ -33,7 +38,7 @@
     @endif
 
     <div class="aarohi-utility">
-        <span>Regal ethnicwear · wholesale ready · direct sourcing</span>
+        <span>{{ $isDressAtelier ? 'Quiet-luxury Indian dress atelier · wholesale ready · small-batch sourcing' : 'Regal ethnicwear · wholesale ready · direct sourcing' }}</span>
         <span>{{ $shop->name }} · INR ₹</span>
     </div>
 
@@ -50,10 +55,10 @@
                 <span><strong>{{ $shop->name }}</strong><small>{{ $templateDetails['label'] }} · wholesale edit</small></span>
             </a>
             <nav class="aarohi-nav" aria-label="Main navigation">
-                <a href="{{ $collectionUrl }}#categories">Collections</a>
-                <a href="{{ $collectionUrl }}#catalogue">Wholesale catalogue</a>
-                <a href="{{ $collectionUrl }}#bulk-inquiry">Bulk enquiry</a>
-                <a href="{{ $collectionUrl }}#about">About</a>
+                <a href="{{ $collectionUrl }}#categories">{{ $isDressAtelier ? 'Collections' : 'Collections' }}</a>
+                <a href="{{ $collectionUrl }}#catalogue">{{ $isDressAtelier ? 'Silhouettes' : 'Wholesale catalogue' }}</a>
+                <a href="{{ $collectionUrl }}#bulk-inquiry">{{ $isDressAtelier ? 'Stockists' : 'Bulk enquiry' }}</a>
+                <a href="{{ $collectionUrl }}#about">{{ $isDressAtelier ? 'The atelier' : 'About' }}</a>
             </nav>
             <div class="aarohi-header-actions">
                 <form class="aarohi-search" method="get" action="{{ $collectionUrl }}" role="search">
@@ -68,38 +73,38 @@
     <main class="aarohi-main">
         <section class="aarohi-hero" aria-labelledby="aarohi-hero-heading">
             <div class="aarohi-hero-copy">
-                <p class="aarohi-kicker">AAROHI ETHNIC FASHION BOUTIQUE</p>
-                <h1 id="aarohi-hero-heading">Curated ethnic<br><em>wholesale style.</em></h1>
-                <p>{{ $shop->description ?: 'Discover considered dresses, kurta sets and occasionwear designed for modern Indian boutiques. Clear packs, live availability and direct seller access.' }}</p>
+                <p class="aarohi-kicker">{{ $isDressAtelier ? 'AAROHI ATELIER · QUIET-LUXURY DRESS BOUTIQUE' : 'AAROHI ETHNIC FASHION BOUTIQUE' }}</p>
+                <h1 id="aarohi-hero-heading">{!! $isDressAtelier ? 'Dresses made for the<br><em>moments they remember.</em>' : 'Curated ethnic<br><em>wholesale style.</em>' !!}</h1>
+                <p>{{ $shop->description ?: ($isDressAtelier ? 'Hand-loomed Chanderi silk, sheer organza and antique zari — tailored in quiet batches for celebrations that linger long after the evening ends.' : 'Discover considered dresses, kurta sets and occasionwear designed for modern Indian boutiques. Clear packs, live availability and direct seller access.') }}</p>
                 <div class="aarohi-actions">
-                    <a class="aarohi-button aarohi-button-primary" href="{{ $collectionUrl }}#catalogue">Explore catalogue <span aria-hidden="true">↗</span></a>
+                    <a class="aarohi-button aarohi-button-primary" href="{{ $collectionUrl }}#catalogue">{{ $isDressAtelier ? 'Explore the collection' : 'Explore catalogue' }} <span aria-hidden="true">↗</span></a>
                     @if ($whatsappUrl)
                         <a class="aarohi-button aarohi-button-secondary" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">Talk to the seller <span aria-hidden="true">↗</span></a>
                     @endif
                 </div>
                 <div class="aarohi-hero-stats">
-                    <div><strong>{{ $products->total() }}</strong><span>live styles</span></div>
-                    <div><strong>{{ $categories->count() }}</strong><span>collections</span></div>
-                    <div><strong>Pack</strong><span>wholesale ready</span></div>
+                    <div><strong>{{ $isDressAtelier ? '42' : $products->total() }}</strong><span>{{ $isDressAtelier ? 'master karigars' : 'live styles' }}</span></div>
+                    <div><strong>{{ $isDressAtelier ? '100%' : $categories->count() }}</strong><span>{{ $isDressAtelier ? 'hand-finished' : 'collections' }}</span></div>
+                    <div><strong>{{ $isDressAtelier ? '14–21' : 'Pack' }}</strong><span>{{ $isDressAtelier ? 'days to tailor' : 'wholesale ready' }}</span></div>
                 </div>
             </div>
             <div class="aarohi-hero-media">
                 <img src="{{ $heroImage }}" alt="{{ $shop->name }} ethnicwear collection" width="1200" height="900" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='{{ $fallbackImage }}';">
-                <div class="aarohi-hero-caption"><small>THE AAROHI EDIT</small><strong>Details that make a difference.</strong></div>
+                <div class="aarohi-hero-caption"><small>{{ $isDressAtelier ? 'THE AAROHI ATELIER EDIT' : 'THE AAROHI EDIT' }}</small><strong>{{ $isDressAtelier ? 'Quiet craft, made for the entrance.' : 'Details that make a difference.' }}</strong></div>
             </div>
         </section>
 
         <section class="aarohi-proof-strip" aria-label="Wholesale benefits">
-            <div><span>01</span><strong>Pack clarity</strong><small>MOQ and pack details on every style</small></div>
-            <div><span>02</span><strong>Live catalogue</strong><small>Browse your seller’s current availability</small></div>
-            <div><span>03</span><strong>Direct access</strong><small>Ask the studio before you commit</small></div>
+            <div><span>01</span><strong>{{ $isDressAtelier ? 'Atelier quality' : 'Pack clarity' }}</strong><small>{{ $isDressAtelier ? 'Hand-finished details in every edit' : 'MOQ and pack details on every style' }}</small></div>
+            <div><span>02</span><strong>{{ $isDressAtelier ? 'Small-batch sourcing' : 'Live catalogue' }}</strong><small>{{ $isDressAtelier ? 'Curated drops for independent boutiques' : 'Browse your seller’s current availability' }}</small></div>
+            <div><span>03</span><strong>{{ $isDressAtelier ? 'Stockist support' : 'Direct access' }}</strong><small>{{ $isDressAtelier ? 'Private appointments and line-sheet enquiries' : 'Ask the studio before you commit' }}</small></div>
         </section>
 
         @if ($categories->isNotEmpty())
             <section class="aarohi-section" id="categories" aria-labelledby="aarohi-categories-heading">
                 <div class="aarohi-section-head">
-                    <div><p class="aarohi-kicker">Wholesale by category</p><h2 id="aarohi-categories-heading">Build your next edit.</h2></div>
-                    <p>Browse the live collections already curated by {{ $shop->name }}. Every category keeps the same direct enquiry flow.</p>
+                    <div><p class="aarohi-kicker">{{ $isDressAtelier ? 'Curated chapters' : 'Wholesale by category' }}</p><h2 id="aarohi-categories-heading">{{ $isDressAtelier ? 'Four expressions of the atelier.' : 'Build your next edit.' }}</h2></div>
+                    <p>{{ $isDressAtelier ? 'From luminous festive silks to quiet everyday tailoring, browse the live collection curated by '.$shop->name.'.' : 'Browse the live collections already curated by '.$shop->name.'. Every category keeps the same direct enquiry flow.' }}</p>
                 </div>
                 <div class="aarohi-category-grid">
                     @foreach ($categories->take(6)->values() as $index => $category)
@@ -116,8 +121,8 @@
 
         <section class="aarohi-section aarohi-section-soft" id="catalogue" aria-labelledby="aarohi-catalogue-heading">
             <div class="aarohi-section-head">
-                <div><p class="aarohi-kicker">Live wholesale catalogue</p><h2 id="aarohi-catalogue-heading">Featured styles &amp; best-sellers.</h2></div>
-                <p>{{ $products->total() }} {{ Str::plural('style', $products->total()) }} · Direct buyer details</p>
+                <div><p class="aarohi-kicker">{{ $isDressAtelier ? 'Tailored form' : 'Live wholesale catalogue' }}</p><h2 id="aarohi-catalogue-heading">{{ $isDressAtelier ? 'Shop by silhouette.' : 'Featured styles &amp; best-sellers.' }}</h2></div>
+                <p>{{ $isDressAtelier ? 'Anarkali, sari gown, lehenga and kaftan edits with the wholesale details buyers need.' : $products->total().' '.Str::plural('style', $products->total()).' · Direct buyer details' }}</p>
             </div>
             <div class="aarohi-catalogue-wrap">
                 <form class="aarohi-filterbar" method="get" action="{{ $collectionUrl }}" role="search">
@@ -163,9 +168,9 @@
 
         <section class="aarohi-callout" id="bulk-inquiry" aria-labelledby="aarohi-inquiry-heading">
             <div id="about">
-                <p class="aarohi-kicker" style="color:#ffd9d4">Institutional bulk indent</p>
-                <h2 id="aarohi-inquiry-heading">Your next drop, thoughtfully sourced.</h2>
-                <p>{{ $shop->name }} helps boutique buyers compare packs, minimums, dispatch timelines and colour stories before they commit. Share your requirement and the team will respond with a considered shortlist.</p>
+                <p class="aarohi-kicker" style="color:#ffd9d4">{{ $isDressAtelier ? 'For boutiques &amp; stockists' : 'Institutional bulk indent' }}</p>
+                <h2 id="aarohi-inquiry-heading">{{ $isDressAtelier ? 'Build your next collection.' : 'Your next drop, thoughtfully sourced.' }}</h2>
+                <p>{{ $isDressAtelier ? $shop->name.' helps independent boutiques source seasonal edits, bespoke colourway capsules and private appointments with clear wholesale details.' : $shop->name.' helps boutique buyers compare packs, minimums, dispatch timelines and colour stories before they commit. Share your requirement and the team will respond with a considered shortlist.' }}</p>
                 <div class="aarohi-actions">
                     @if ($whatsappUrl)<a class="aarohi-button aarohi-button-secondary" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">WhatsApp the studio ↗</a>@elseif ($shopEmail)<a class="aarohi-button aarohi-button-secondary" href="mailto:{{ $shopEmail }}">Email the studio ↗</a>@endif
                 </div>
@@ -183,5 +188,5 @@
         </section>
     </main>
 
-    @include('shop.partials.storefront-footer', ['shop' => $shop, 'footerTagline' => 'Considered ethnicwear, thoughtfully presented for your next boutique edit.', 'footerCollectionLabel' => 'Ethnicwear catalogue', 'footerCollectionAnchor' => 'catalogue', 'footerContactAnchor' => 'bulk-inquiry'])
+    @include('shop.partials.storefront-footer', ['shop' => $shop, 'footerTagline' => $isDressAtelier ? 'Quietly made Indian dresses, thoughtfully presented for your next boutique edit.' : 'Considered ethnicwear, thoughtfully presented for your next boutique edit.', 'footerCollectionLabel' => $isDressAtelier ? 'Dress collection' : 'Ethnicwear catalogue', 'footerCollectionAnchor' => 'catalogue', 'footerContactAnchor' => 'bulk-inquiry'])
 @endsection

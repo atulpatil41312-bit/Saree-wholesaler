@@ -27,6 +27,7 @@ class AarohiTemplateTest extends TestCase
             ->assertSeeText('Saree Templates')
             ->assertSeeText('Dress Templates')
             ->assertSeeText('AAROHI — Ethnic Fashion Boutique')
+            ->assertSeeText('AAROHI Atelier — Quiet-Luxury Dress Boutique')
             ->assertSeeText('SHREE — Indian Ethnic Ready-to-Wear')
             ->assertSeeText('Ethnic Plus — Imperial Couture')
             ->assertSee('data-template-category="dresses"', false)
@@ -36,6 +37,7 @@ class AarohiTemplateTest extends TestCase
         $this->assertSame('dresses', Shop::templateCategories()[Shop::AAROHI_TEMPLATE]);
         $this->assertSame('dresses', Shop::templateCategories()[Shop::SHREE_TEMPLATE]);
         $this->assertSame('dresses', Shop::templateCategories()[Shop::ETHNIC_PLUS_TEMPLATE]);
+        $this->assertSame('dresses', Shop::templateCategories()[Shop::DRESS_ATELIER_TEMPLATE]);
     }
 
     public function test_aarohi_renders_live_catalogue_for_retailers_and_wholesalers(): void
@@ -72,6 +74,29 @@ class AarohiTemplateTest extends TestCase
                 ->assertSeeText('Gulmohar Tiered Dress')
                 ->assertSeeText('Set of 6');
         }
+    }
+
+    public function test_dress_01_is_available_to_both_business_types_and_renders_stitch_direction(): void
+    {
+        $this->assertTrue(Shop::supportsTemplateForType(Shop::DRESS_ATELIER_TEMPLATE, 'retailer'));
+        $this->assertTrue(Shop::supportsTemplateForType(Shop::DRESS_ATELIER_TEMPLATE, 'wholesaler'));
+        $this->assertSame('shop.aarohi-01', Shop::storefrontViewFor(Shop::DRESS_ATELIER_TEMPLATE));
+        $this->assertSame('shop.aarohi-01-product', Shop::productStorefrontViewFor(Shop::DRESS_ATELIER_TEMPLATE));
+
+        $owner = User::factory()->create(['role' => 'retailer']);
+        $shop = Shop::factory()->for($owner)->active()->create([
+            'type' => 'retailer',
+            'name' => 'Atelier Dress Test',
+            'slug' => 'atelier-dress-test',
+            'template' => Shop::DRESS_ATELIER_TEMPLATE,
+        ]);
+        $shop->settings()->create(['template_key' => Shop::DRESS_ATELIER_TEMPLATE]);
+
+        $this->get(route('retailer.shops.show', $shop))
+            ->assertOk()
+            ->assertSeeText('Dresses made for the')
+            ->assertSeeText('moments they remember.')
+            ->assertSeeText('AAROHI Atelier — Quiet-Luxury Dress Boutique');
     }
 
     public function test_shree_renders_live_catalogue_for_retailers_and_wholesalers(): void

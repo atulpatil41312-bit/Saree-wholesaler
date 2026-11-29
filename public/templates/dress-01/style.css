@@ -1,0 +1,166 @@
+/* AAROHI Atelier — Dress-01 Stitch direction */
+body.dress-01-storefront {
+    --aarohi-cream: #fdf9f3;
+    --aarohi-soft: #f3eee6;
+    --aarohi-white: #fffdfa;
+    --aarohi-ink: #1c1c18;
+    --aarohi-muted: #6c675f;
+    --aarohi-line: #dfc9a6;
+    --aarohi-maroon: #4b1f3b;
+    --aarohi-rich: #8e4d42;
+    --aarohi-orange: #b8624b;
+    --aarohi-gold: #c9a35f;
+    background: var(--aarohi-cream);
+    color: var(--aarohi-ink);
+    font-family: Alata, "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body.dress-01-storefront .aarohi-preview {
+    background: var(--aarohi-maroon);
+    letter-spacing: .08em;
+}
+
+body.dress-01-storefront .aarohi-utility {
+    background: var(--aarohi-maroon);
+    color: #f9e8c8;
+    font-family: "Red Hat Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: .13em;
+}
+
+body.dress-01-storefront .aarohi-header {
+    background: rgba(253, 249, 243, .94);
+    border-bottom-color: rgba(201, 163, 95, .45);
+    backdrop-filter: blur(14px);
+}
+
+body.dress-01-storefront .aarohi-header-main {
+    max-width: 1320px;
+    padding-block: 20px;
+}
+
+body.dress-01-storefront .aarohi-brand strong,
+body.dress-01-storefront .aarohi-hero h1,
+body.dress-01-storefront .aarohi-section-head h2,
+body.dress-01-storefront .aarohi-product-copy h3,
+body.dress-01-storefront .aarohi-callout h2,
+body.dress-01-storefront .aarohi-enquiry-form h3,
+body.dress-01-storefront .aarohi-detail-copy h1 {
+    font-family: Playfair, "Playfair Display", Georgia, serif;
+}
+
+body.dress-01-storefront .aarohi-brand strong { letter-spacing: .045em; }
+body.dress-01-storefront .aarohi-brand small,
+body.dress-01-storefront .aarohi-nav a,
+body.dress-01-storefront .aarohi-kicker,
+body.dress-01-storefront .aarohi-product-copy > small,
+body.dress-01-storefront .aarohi-filterbar button {
+    font-family: "Red Hat Mono", ui-monospace, monospace;
+    letter-spacing: .13em;
+}
+
+body.dress-01-storefront .aarohi-nav a { font-size: 10px; }
+body.dress-01-storefront .aarohi-brand-mark { border-color: var(--aarohi-gold); color: var(--aarohi-maroon); }
+body.dress-01-storefront .aarohi-hero {
+    background: var(--aarohi-cream);
+    min-height: 680px;
+    padding: clamp(12px, 2vw, 28px);
+}
+
+body.dress-01-storefront .aarohi-hero-copy {
+    padding: clamp(50px, 7vw, 112px) clamp(22px, 6vw, 86px);
+}
+
+body.dress-01-storefront .aarohi-hero h1 {
+    color: var(--aarohi-ink);
+    font-size: clamp(43px, 5.2vw, 76px);
+    letter-spacing: -.055em;
+    line-height: .96;
+}
+
+body.dress-01-storefront .aarohi-hero h1 em { color: var(--aarohi-orange); }
+body.dress-01-storefront .aarohi-hero-copy > p:not(.aarohi-kicker) { max-width: 490px; }
+body.dress-01-storefront .aarohi-hero-media {
+    border: 1px solid rgba(201, 163, 95, .55);
+    box-shadow: 0 26px 50px rgba(75, 31, 59, .12);
+}
+
+body.dress-01-storefront .aarohi-hero-media::before {
+    border: 1px solid rgba(255, 255, 255, .65);
+    content: "";
+    inset: 14px;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+}
+
+body.dress-01-storefront .aarohi-hero-caption { left: 50px; }
+body.dress-01-storefront .aarohi-hero-caption strong { font-size: 29px; }
+body.dress-01-storefront .aarohi-button { border-radius: 999px; }
+body.dress-01-storefront .aarohi-button-primary { background: var(--aarohi-maroon); }
+body.dress-01-storefront .aarohi-button-primary:hover { background: #6e315a; }
+body.dress-01-storefront .aarohi-button-secondary { border-color: var(--aarohi-gold); }
+
+body.dress-01-storefront .aarohi-proof-strip { background: var(--aarohi-white); }
+body.dress-01-storefront .aarohi-section-soft { background: #f4efe8; }
+body.dress-01-storefront .aarohi-category-card,
+body.dress-01-storefront .aarohi-product,
+body.dress-01-storefront .aarohi-enquiry-form,
+body.dress-01-storefront .aarohi-detail-card { border-color: rgba(201, 163, 95, .38); }
+
+body.dress-01-storefront .aarohi-category-card,
+body.dress-01-storefront .aarohi-product { transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s cubic-bezier(.22, 1, .36, 1); }
+body.dress-01-storefront .aarohi-category-card:hover,
+body.dress-01-storefront .aarohi-product:hover { box-shadow: 0 18px 38px rgba(75, 31, 59, .12); transform: translateY(-6px); }
+body.dress-01-storefront .aarohi-category-card strong,
+body.dress-01-storefront .aarohi-product-copy h3 a { color: var(--aarohi-maroon); }
+body.dress-01-storefront .aarohi-filterbar { border-color: rgba(201, 163, 95, .4); background: var(--aarohi-white); }
+body.dress-01-storefront .aarohi-filterbar input,
+body.dress-01-storefront .aarohi-filterbar select { background: #fbf7f0; border-color: rgba(201, 163, 95, .38); }
+body.dress-01-storefront .aarohi-filterbar button { background: var(--aarohi-maroon); border-color: var(--aarohi-maroon); }
+
+body.dress-01-storefront .aarohi-callout {
+    background: var(--aarohi-maroon);
+    background-image: radial-gradient(circle at 88% 18%, rgba(201, 163, 95, .2), transparent 32%);
+}
+
+body.dress-01-storefront .aarohi-callout .aarohi-button-secondary { border-color: #f9e8c8; }
+body.dress-01-storefront .aarohi-enquiry-form button { background: var(--aarohi-maroon); }
+
+@keyframes dress-01-rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+body.dress-01-storefront .aarohi-category-card,
+body.dress-01-storefront .aarohi-product,
+body.dress-01-storefront .aarohi-callout { animation: dress-01-rise .8s both; animation-delay: calc(var(--dress-card-index, 0) * 70ms); }
+
+@supports (animation-timeline: view()) {
+    body.dress-01-storefront .aarohi-category-card,
+    body.dress-01-storefront .aarohi-product,
+    body.dress-01-storefront .aarohi-callout {
+        animation-timeline: view();
+        animation-range: entry 0% cover 28%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.dress-01-storefront *,
+    body.dress-01-storefront *::before,
+    body.dress-01-storefront *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media (max-width: 760px) {
+    body.dress-01-storefront .aarohi-utility { font-size: 8px; }
+    body.dress-01-storefront .aarohi-hero { padding: 0; }
+    body.dress-01-storefront .aarohi-hero-copy { padding: 52px 22px 42px; }
+    body.dress-01-storefront .aarohi-hero-media { min-height: 480px; }
+    body.dress-01-storefront .aarohi-hero-media::before { inset: 10px; }
+    body.dress-01-storefront .aarohi-hero-caption { left: 28px; }
+}
