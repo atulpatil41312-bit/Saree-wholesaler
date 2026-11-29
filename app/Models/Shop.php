@@ -383,10 +383,10 @@ class Shop extends Model
             self::DRAAPE_RUNWAY_TEMPLATE => 'shop.draape-runway',
             self::MEHFIL_BOUTIQUE_TEMPLATE => 'shop.mehfil-boutique',
             self::RANG_STUDIO_TEMPLATE => 'shop.rang-studio',
-            self::AAROHI_TEMPLATE => 'shop.aarohi-01',
+            self::AAROHI_TEMPLATE => 'shop.aarohi-atelier',
             self::SHREE_TEMPLATE => 'shop.shree-01',
             self::ETHNIC_PLUS_TEMPLATE => 'shop.ethnic-plus-01',
-            self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-01',
+            self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-atelier',
             default => 'shop.show',
         };
     }

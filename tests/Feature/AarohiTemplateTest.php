@@ -80,7 +80,7 @@ class AarohiTemplateTest extends TestCase
     {
         $this->assertTrue(Shop::supportsTemplateForType(Shop::DRESS_ATELIER_TEMPLATE, 'retailer'));
         $this->assertTrue(Shop::supportsTemplateForType(Shop::DRESS_ATELIER_TEMPLATE, 'wholesaler'));
-        $this->assertSame('shop.aarohi-01', Shop::storefrontViewFor(Shop::DRESS_ATELIER_TEMPLATE));
+        $this->assertSame('shop.aarohi-atelier', Shop::storefrontViewFor(Shop::DRESS_ATELIER_TEMPLATE));
         $this->assertSame('shop.aarohi-01-product', Shop::productStorefrontViewFor(Shop::DRESS_ATELIER_TEMPLATE));
 
         $owner = User::factory()->create(['role' => 'retailer']);
