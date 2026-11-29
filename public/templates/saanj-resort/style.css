@@ -1,0 +1,317 @@
+/* SAANJ Resort — Stitch export adapted to WholeMarket data and routes. */
+body.saanj-resort-storefront {
+    --saanj-bg: #fcf9f4;
+    --saanj-panel: #f6f3ee;
+    --saanj-panel-deep: #f0ede9;
+    --saanj-ink: #1c1c19;
+    --saanj-muted: #55433d;
+    --saanj-terracotta: #a85538;
+    --saanj-olive: #5d6646;
+    --saanj-indigo: #2e3b4e;
+    --saanj-sand: #d8cbb8;
+    --saanj-line: #dbc1b9;
+    background: var(--saanj-bg);
+    color: var(--saanj-ink);
+    font-family: "Commissioner", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body.saanj-resort-storefront *,
+body.saanj-resort-storefront *::before,
+body.saanj-resort-storefront *::after { box-sizing: border-box; }
+body.saanj-resort-storefront a { color: inherit; text-decoration: none; }
+body.saanj-resort-storefront img { display: block; max-width: 100%; }
+body.saanj-resort-storefront button,
+body.saanj-resort-storefront input,
+body.saanj-resort-storefront select,
+body.saanj-resort-storefront textarea { font: inherit; }
+body.saanj-resort-storefront h1,
+body.saanj-resort-storefront h2,
+body.saanj-resort-storefront h3,
+body.saanj-resort-storefront p { margin: 0; }
+body.saanj-resort-storefront h1,
+body.saanj-resort-storefront h2,
+body.saanj-resort-storefront h3 {
+    color: var(--saanj-ink);
+    font-family: "Crimson Pro", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -.02em;
+}
+body.saanj-resort-storefront h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .96; }
+body.saanj-resort-storefront h2 { font-size: clamp(2.4rem, 4.3vw, 4rem); line-height: 1.02; }
+body.saanj-resort-storefront h3 { font-size: 1.55rem; line-height: 1.1; }
+body.saanj-resort-storefront :focus-visible { outline: 2px solid var(--saanj-terracotta); outline-offset: 3px; }
+
+.saanj-container { margin-inline: auto; width: min(1180px, calc(100% - 3rem)); }
+.saanj-preview-bar {
+    align-items: center;
+    background: var(--saanj-indigo);
+    color: #fff;
+    display: flex;
+    font-size: .78rem;
+    gap: .8rem;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: .5rem 1rem;
+}
+.saanj-preview-bar a { border-bottom: 1px solid rgba(255,255,255,.7); }
+
+.saanj-header {
+    background: rgba(252,249,244,.94) !important;
+    border-bottom: 1px solid var(--saanj-line);
+    left: 0;
+    margin: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    position: sticky;
+    right: 0;
+    top: 0;
+    z-index: 40;
+}
+.saanj-header::before { backdrop-filter: blur(16px); content: ""; inset: 0; pointer-events: none; position: absolute; z-index: -1; }
+.saanj-header__inner {
+    align-items: center;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr auto 1fr;
+    margin: auto;
+    max-width: 1280px;
+    min-height: 5.25rem;
+    padding: 0 2rem;
+}
+.saanj-wordmark {
+    color: var(--saanj-ink);
+    font-family: "Crimson Pro", Georgia, serif;
+    font-size: 1.65rem;
+    letter-spacing: -.025em;
+}
+.saanj-nav { align-items: center; display: flex; gap: clamp(1rem, 3vw, 2.5rem); justify-content: center; }
+.saanj-nav a,
+.saanj-header-button,
+.saanj-footer nav a {
+    color: var(--saanj-muted);
+    font-size: .78rem;
+    letter-spacing: .03em;
+    transition: color .2s ease;
+}
+.saanj-nav a:hover,
+.saanj-footer nav a:hover { color: var(--saanj-terracotta); }
+.saanj-header__actions { align-items: center; display: flex; gap: .8rem; justify-content: flex-end; }
+.saanj-header-button {
+    border: 1px solid var(--saanj-line);
+    border-radius: 999px;
+    padding: .62rem 1rem;
+}
+.saanj-header-button:hover { background: var(--saanj-panel); color: var(--saanj-terracotta); }
+.saanj-menu {
+    background: transparent;
+    border: 1px solid var(--saanj-line);
+    border-radius: 999px;
+    display: none;
+    height: 2.6rem;
+    padding: .55rem;
+    width: 2.6rem;
+}
+.saanj-menu span { background: var(--saanj-ink); display: block; height: 1px; margin: .22rem auto; width: 1rem; }
+.saanj-mobile-nav { background: var(--saanj-bg); border-top: 1px solid var(--saanj-line); display: none; padding: 1rem 1.5rem; }
+.saanj-mobile-nav.is-open { display: grid; gap: .6rem; }
+.saanj-mobile-nav a { font-size: .8rem; letter-spacing: .04em; }
+
+.saanj-hero { padding-bottom: 4.5rem; padding-top: 2rem; }
+.saanj-hero__frame {
+    align-items: end;
+    border-radius: 1.3rem;
+    display: flex;
+    min-height: min(640px, 75vh);
+    overflow: hidden;
+    position: relative;
+}
+.saanj-hero__image { height: 112%; inset: -6% 0 0; object-fit: cover; object-position: center; position: absolute; width: 100%; will-change: transform; }
+.saanj-hero__overlay { background: linear-gradient(0deg, rgba(28,28,25,.88), rgba(28,28,25,.48) 50%, rgba(28,28,25,.12)); inset: 0; position: absolute; }
+.saanj-hero__content { align-items: end; color: #fff; display: flex; gap: 2rem; justify-content: space-between; padding: clamp(1.5rem, 5vw, 4.5rem); position: relative; width: 100%; z-index: 1; }
+.saanj-hero__copy { max-width: 43rem; }
+.saanj-hero__copy h1 { color: #fff; margin-top: 1rem; max-width: 9ch; }
+.saanj-hero__copy p { color: rgba(255,255,255,.86); font-size: 1.1rem; margin-top: 1.15rem; max-width: 42rem; }
+.saanj-badge { background: var(--saanj-panel); border-radius: 999px; color: var(--saanj-ink); display: inline-flex; font-family: "Spline Sans Mono", monospace; font-size: .67rem; letter-spacing: .12em; padding: .45rem .7rem; text-transform: uppercase; }
+.saanj-hero__actions { display: flex; flex-wrap: wrap; gap: .65rem; justify-content: flex-end; }
+.saanj-button {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    display: inline-flex;
+    font-family: "Commissioner", Arial, sans-serif;
+    font-size: .75rem;
+    justify-content: center;
+    letter-spacing: .04em;
+    min-height: 3rem;
+    padding: .75rem 1.2rem;
+    transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.saanj-button:hover { transform: translateY(-2px); }
+.saanj-button--primary { background: var(--saanj-terracotta); color: #fff !important; box-shadow: 0 .7rem 1.3rem rgba(42,31,25,.16); }
+.saanj-button--primary:hover { background: #8a3e23; }
+.saanj-button--light { background: var(--saanj-panel); color: var(--saanj-ink) !important; }
+.saanj-button--light:hover { background: #fff; }
+.saanj-button--outline { background: #fff; border-color: var(--saanj-line); color: var(--saanj-ink) !important; }
+.saanj-button--outline:hover { background: var(--saanj-panel); }
+.saanj-button--indigo { background: var(--saanj-indigo); color: #fff !important; }
+.saanj-button--indigo:hover { background: #202b3b; }
+
+.saanj-section { padding-bottom: 6rem; padding-top: 5.5rem; }
+.saanj-section-heading { align-items: end; display: flex; gap: 2rem; justify-content: space-between; margin-bottom: 2rem; }
+.saanj-section-heading > div { max-width: 44rem; }
+.saanj-section-heading p { color: var(--saanj-muted); font-size: 1rem; margin-top: .8rem; max-width: 40rem; }
+.saanj-label { color: var(--saanj-muted); font-family: "Spline Sans Mono", monospace; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; }
+.saanj-label--olive { color: var(--saanj-olive); }
+.saanj-label--terracotta { color: var(--saanj-terracotta); }
+.saanj-label--indigo { color: var(--saanj-indigo); }
+.saanj-category-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.saanj-category-card {
+    background: var(--saanj-panel);
+    border: 1px solid var(--saanj-line);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    overflow: hidden;
+    padding: .8rem;
+    transition: box-shadow .35s ease, transform .35s ease;
+}
+.saanj-category-card:hover { box-shadow: 0 1rem 2rem rgba(28,28,25,.1); transform: translateY(-4px); }
+.saanj-category-card__image { background: var(--saanj-panel-deep); border-radius: .7rem; overflow: hidden; }
+.saanj-category-card__image img { aspect-ratio: 3 / 4; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); width: 100%; }
+.saanj-category-card:hover img { transform: scale(1.04); }
+.saanj-category-card__copy { display: flex; flex-direction: column; gap: .45rem; padding: 0 .25rem .5rem; }
+.saanj-category-card__copy > div { align-items: baseline; display: flex; gap: .75rem; justify-content: space-between; }
+.saanj-category-card__copy h3 { font-size: 1.45rem; }
+.saanj-category-card__copy p { color: var(--saanj-muted); font-size: .88rem; }
+
+.saanj-travel { background: var(--saanj-panel); border-bottom: 1px solid var(--saanj-line); border-top: 1px solid var(--saanj-line); overflow: hidden; padding: 6rem 0; position: relative; }
+.saanj-linen-texture { animation: saanj-fabric-drift 18s ease-in-out infinite alternate; background-image: repeating-linear-gradient(0deg, rgba(136,114,108,.045) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(136,114,108,.04) 0 1px, transparent 1px 6px); inset: -1.5rem; pointer-events: none; position: absolute; }
+@keyframes saanj-fabric-drift { to { transform: translate3d(-12px,-8px,0); } }
+.saanj-travel__inner { align-items: center; display: grid; gap: clamp(2.5rem, 6vw, 6rem); grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); position: relative; z-index: 1; }
+.saanj-travel__copy > p { color: var(--saanj-muted); font-size: 1.05rem; margin-top: 1rem; max-width: 36rem; }
+.saanj-travel__pieces { display: grid; gap: .75rem; margin-top: 2rem; }
+.saanj-travel-piece { align-items: center; background: #fff; border: 1px solid var(--saanj-line); border-radius: .9rem; display: flex; gap: 1rem; justify-content: space-between; padding: 1rem 1.2rem; }
+.saanj-travel-piece h3 { font-size: 1.2rem; }
+.saanj-travel-piece p { color: var(--saanj-muted); font-size: .78rem; margin-top: .18rem; }
+.saanj-travel-piece strong { color: var(--saanj-indigo); font-family: "Spline Sans Mono", monospace; font-size: .72rem; white-space: nowrap; }
+.saanj-travel__image { border: 1px solid var(--saanj-line); border-radius: 1rem; overflow: hidden; }
+.saanj-travel__image img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; will-change: transform; }
+
+.saanj-color-story { align-items: center; display: grid; gap: clamp(2.5rem, 6vw, 6rem); grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+.saanj-color-story__image { border: 1px solid var(--saanj-line); border-radius: 1rem; max-height: 600px; overflow: hidden; position: relative; }
+.saanj-color-story__image > img { aspect-ratio: 3 / 4; height: 100%; object-fit: cover; width: 100%; }
+.saanj-color-story__tint { background: var(--saanj-terracotta); inset: 0; opacity: .18; pointer-events: none; position: absolute; transition: background .3s ease; }
+.saanj-color-story__caption { align-items: center; background: rgba(255,255,255,.94); border: 1px solid var(--saanj-line); border-radius: .9rem; bottom: 1.1rem; display: flex; gap: 1rem; justify-content: space-between; left: 1.1rem; padding: .9rem 1rem; position: absolute; right: 1.1rem; }
+.saanj-color-story__caption div { display: flex; flex-direction: column; gap: .25rem; }
+.saanj-color-story__caption span:first-child { color: var(--saanj-muted); font-family: "Spline Sans Mono", monospace; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
+.saanj-color-story__caption strong { font-family: "Crimson Pro", Georgia, serif; font-size: 1.25rem; font-weight: 400; }
+.saanj-swatch-dot { background: var(--saanj-terracotta); border: 1px solid rgba(28,28,25,.2); border-radius: 50%; flex: 0 0 2rem; height: 2rem; transition: background .3s ease; width: 2rem; }
+.saanj-color-story__copy > p { color: var(--saanj-muted); font-size: 1.05rem; margin-top: 1rem; max-width: 38rem; }
+.saanj-swatches { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 2rem; }
+.saanj-swatch { align-items: center; background: #fff; border: 1px solid var(--saanj-line); border-radius: 999px; color: var(--saanj-muted); cursor: pointer; display: inline-flex; font-size: .78rem; gap: .45rem; padding: .55rem .8rem; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.saanj-swatch i { background: var(--swatch, var(--saanj-sand)); border: 1px solid rgba(28,28,25,.2); border-radius: 50%; height: 1rem; width: 1rem; }
+.saanj-swatch:nth-child(1) i { background: var(--saanj-terracotta); }
+.saanj-swatch:nth-child(2) i { background: var(--saanj-sand); }
+.saanj-swatch:nth-child(3) i { background: var(--saanj-olive); }
+.saanj-swatch:nth-child(4) i { background: var(--saanj-indigo); }
+.saanj-swatch:nth-child(5) i { background: #faf7f2; }
+.saanj-swatch.is-active, .saanj-swatch:hover { background: var(--saanj-ink); border-color: var(--saanj-ink); color: #fff; }
+
+.saanj-wholesale { background: var(--saanj-panel-deep); border-top: 1px solid var(--saanj-line); padding: 6rem 0; }
+.saanj-wholesale__inner { display: flex; flex-direction: column; gap: 2rem; }
+.saanj-wholesale__heading { max-width: 50rem; }
+.saanj-wholesale__heading h2 { margin-top: .65rem; }
+.saanj-wholesale__heading p { color: var(--saanj-muted); font-size: 1rem; margin-top: .9rem; }
+.saanj-wholesale__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.saanj-catalog-toast { align-items: center; background: #dae4bc; border: 1px solid #b7c794; border-radius: .75rem; color: var(--saanj-olive); display: flex; gap: 1rem; justify-content: space-between; padding: .85rem 1rem; }
+.saanj-catalog-toast[hidden] { display: none; }
+.saanj-catalog-toast button { background: transparent; border: 0; color: var(--saanj-olive); cursor: pointer; font-size: .72rem; text-decoration: underline; }
+.saanj-wholesale-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.saanj-wholesale-card { background: #fff; border: 1px solid var(--saanj-line); border-radius: .9rem; display: flex; flex-direction: column; gap: 1rem; padding: 1.3rem; transition: box-shadow .25s ease, transform .25s ease; }
+.saanj-wholesale-card:hover { box-shadow: 0 1rem 2rem rgba(28,28,25,.09); transform: translateY(-3px); }
+.saanj-wholesale-card > div:first-child { position: relative; }
+.saanj-wholesale-card h3 { font-size: 1.55rem; margin-top: .3rem; padding-right: 4.8rem; }
+.saanj-moq { background: #dae4bc; border-radius: 999px; color: var(--saanj-olive); font-family: "Spline Sans Mono", monospace; font-size: .58rem; padding: .3rem .48rem; position: absolute; right: 0; top: 0; text-transform: uppercase; }
+.saanj-wholesale-card > p { color: var(--saanj-muted); font-size: .86rem; }
+.saanj-pack-select { color: var(--saanj-muted); display: flex; flex-direction: column; font-family: "Spline Sans Mono", monospace; font-size: .6rem; gap: .35rem; letter-spacing: .08em; text-transform: uppercase; }
+.saanj-pack-select select { background: var(--saanj-panel); border: 1px solid var(--saanj-line); border-radius: .45rem; color: var(--saanj-ink); font-family: "Commissioner", Arial, sans-serif; font-size: .78rem; letter-spacing: 0; padding: .55rem .65rem; text-transform: none; }
+.saanj-wholesale-card__footer { align-items: end; border-top: 1px solid var(--saanj-line); display: flex; gap: .8rem; justify-content: space-between; margin-top: auto; padding-top: .85rem; }
+.saanj-wholesale-card__footer > div { display: flex; flex-direction: column; gap: .2rem; }
+.saanj-wholesale-card__footer span { color: var(--saanj-muted); font-family: "Spline Sans Mono", monospace; font-size: .58rem; text-transform: uppercase; }
+.saanj-wholesale-card__footer strong { color: var(--saanj-terracotta); font-family: "Spline Sans Mono", monospace; font-size: .76rem; font-weight: 500; }
+.saanj-wholesale-card .wm-product-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.saanj-wholesale-card .wm-product-actions a { border: 1px solid var(--saanj-line); border-radius: 999px; font-size: .65rem; padding: .5rem .65rem; }
+.saanj-wholesale-card .wm-product-actions .wm-product-action-primary { background: var(--saanj-indigo); border-color: var(--saanj-indigo); color: #fff; }
+.saanj-wholesale-card .wm-product-actions .wm-product-action-secondary { color: var(--saanj-terracotta); }
+.saanj-wholesale-card [data-wholesale-price].is-hidden { opacity: .55; }
+.saanj-enquiry-card { background: #fff; border: 1px solid var(--saanj-line); border-radius: 1rem; display: grid; gap: 2rem; grid-template-columns: .8fr 1.2fr; padding: clamp(1.4rem, 4vw, 2.5rem); }
+.saanj-enquiry-card h3 { margin-top: .5rem; }
+.saanj-enquiry-card p { color: var(--saanj-muted); font-size: .9rem; margin-top: .65rem; max-width: 28rem; }
+.saanj-enquiry-card form { display: grid; gap: .8rem 1rem; grid-template-columns: 1fr 1fr; }
+.saanj-enquiry-card label { color: var(--saanj-muted); display: flex; flex-direction: column; font-family: "Spline Sans Mono", monospace; font-size: .58rem; gap: .35rem; letter-spacing: .08em; text-transform: uppercase; }
+.saanj-enquiry-card input,
+.saanj-enquiry-card select { background: var(--saanj-panel); border: 1px solid var(--saanj-line); border-radius: .45rem; color: var(--saanj-ink); font-family: "Commissioner", Arial, sans-serif; font-size: .8rem; letter-spacing: 0; min-height: 2.8rem; padding: .55rem .65rem; text-transform: none; }
+.saanj-enquiry-card .saanj-button { align-self: end; justify-self: start; }
+
+.saanj-footer { background: var(--saanj-panel); border-top: 1px solid var(--saanj-line); }
+.saanj-footer__inner { align-items: center; display: flex; gap: 2rem; justify-content: space-between; padding-bottom: 3rem; padding-top: 3rem; }
+.saanj-footer p { color: var(--saanj-muted); font-size: .78rem; margin-top: .55rem; }
+.saanj-footer nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.saanj-footer__bottom { border-top: 1px solid var(--saanj-line); color: var(--saanj-muted); display: flex; font-family: "Spline Sans Mono", monospace; font-size: .58rem; gap: 1rem; justify-content: space-between; letter-spacing: .05em; padding-bottom: 1.2rem; padding-top: 1.2rem; text-transform: uppercase; }
+.saanj-footer__bottom a:hover { color: var(--saanj-terracotta); }
+
+.saanj-reveal { opacity: 1; transform: none; }
+.saanj-reveal.is-pending { animation: saanj-rise .75s cubic-bezier(.16,1,.3,1) both; opacity: 0; transform: translateY(1.25rem); }
+.saanj-reveal--image.is-pending { animation-name: saanj-scale; }
+@keyframes saanj-rise { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes saanj-scale { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+
+@media (max-width: 950px) {
+    .saanj-header__inner { grid-template-columns: 1fr auto; }
+    .saanj-nav { display: none; }
+    .saanj-menu { display: block; }
+    .saanj-hero__content { align-items: start; flex-direction: column; }
+    .saanj-hero__actions { justify-content: flex-start; }
+    .saanj-travel__inner, .saanj-color-story { grid-template-columns: 1fr; }
+    .saanj-color-story__image { max-width: 34rem; }
+    .saanj-wholesale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+    .saanj-container { width: min(100% - 2rem, 38rem); }
+    .saanj-header__inner { min-height: 4.6rem; padding: 0 1rem; }
+    .saanj-wordmark { font-size: 1.35rem; }
+    .saanj-header-button { display: none; }
+    .saanj-preview-bar { align-items: flex-start; flex-direction: column; gap: .15rem; }
+    body.saanj-resort-storefront h1 { font-size: clamp(2.85rem, 14vw, 4.3rem); }
+    body.saanj-resort-storefront h2 { font-size: clamp(2.25rem, 10vw, 3.2rem); }
+    .saanj-hero { padding-bottom: 3rem; padding-top: 1rem; }
+    .saanj-hero__frame { min-height: 36rem; }
+    .saanj-hero__content { padding: 1.3rem; }
+    .saanj-hero__copy p { font-size: .95rem; }
+    .saanj-hero__actions, .saanj-hero__actions .saanj-button { width: 100%; }
+    .saanj-section, .saanj-wholesale { padding-bottom: 4rem; padding-top: 4rem; }
+    .saanj-section-heading, .saanj-footer__inner, .saanj-footer__bottom { align-items: flex-start; flex-direction: column; }
+    .saanj-category-grid, .saanj-wholesale-grid, .saanj-enquiry-card { grid-template-columns: 1fr; }
+    .saanj-travel { padding: 4rem 0; }
+    .saanj-travel-piece { align-items: flex-start; flex-direction: column; }
+    .saanj-enquiry-card form { grid-template-columns: 1fr; }
+    .saanj-enquiry-card .saanj-button { grid-column: auto; width: 100%; }
+    .saanj-footer nav { gap: .7rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.saanj-resort-storefront *,
+    body.saanj-resort-storefront *::before,
+    body.saanj-resort-storefront *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -57,6 +57,8 @@ class Shop extends Model
 
     public const DRESS_ATELIER_TEMPLATE = 'dress-01';
 
+    public const SAANJ_RESORT_TEMPLATE = 'dress-02';
+
     /** @var array<string, string> */
     public const TEMPLATES = [
         self::DEFAULT_TEMPLATE => 'WholeMarket Classic',
@@ -79,6 +81,7 @@ class Shop extends Model
         self::SHREE_TEMPLATE => 'SHREE — Indian Ethnic Ready-to-Wear',
         self::ETHNIC_PLUS_TEMPLATE => 'Ethnic Plus — Imperial Couture',
         self::DRESS_ATELIER_TEMPLATE => 'AAROHI Atelier — Quiet-Luxury Dress Boutique',
+        self::SAANJ_RESORT_TEMPLATE => 'SAANJ Resort — Light Layers Resortwear',
     ];
 
     /** @var array<string, array{label: string, description: string, badge: string, asset_path: string, hero_image: string, hero_heading: string, hero_emphasis: string}> */
@@ -263,6 +266,15 @@ class Shop extends Model
             'hero_heading' => 'Dresses made for',
             'hero_emphasis' => 'the moments they remember.',
         ],
+        self::SAANJ_RESORT_TEMPLATE => [
+            'label' => 'SAANJ Resort — Light Layers Resortwear',
+            'description' => 'A sun-washed resortwear storefront for natural linen, hand-loomed cotton and boutique-ready dress edits.',
+            'badge' => 'SAANJ RESORT',
+            'asset_path' => 'templates/dress-models',
+            'hero_image' => 'dress-02.jpg',
+            'hero_heading' => 'Light layers.',
+            'hero_emphasis' => 'Long afternoons.',
+        ],
     ];
 
     /** @var array<string, 'sarees'|'dresses'> */
@@ -287,6 +299,7 @@ class Shop extends Model
         self::SHREE_TEMPLATE => 'dresses',
         self::ETHNIC_PLUS_TEMPLATE => 'dresses',
         self::DRESS_ATELIER_TEMPLATE => 'dresses',
+        self::SAANJ_RESORT_TEMPLATE => 'dresses',
     ];
 
     protected $attributes = [
@@ -347,6 +360,7 @@ class Shop extends Model
                 self::SHREE_TEMPLATE,
                 self::ETHNIC_PLUS_TEMPLATE,
                 self::DRESS_ATELIER_TEMPLATE,
+                self::SAANJ_RESORT_TEMPLATE,
             ],
             'wholesaler' => array_values(array_diff(array_keys(self::TEMPLATES), [
                 self::ROYAL_DRAPE_TEMPLATE,
@@ -387,6 +401,7 @@ class Shop extends Model
             self::SHREE_TEMPLATE => 'shop.shree-01',
             self::ETHNIC_PLUS_TEMPLATE => 'shop.ethnic-plus-01',
             self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-atelier',
+            self::SAANJ_RESORT_TEMPLATE => 'shop.saanj-resort',
             default => 'shop.show',
         };
     }
@@ -409,6 +424,7 @@ class Shop extends Model
             self::SHREE_TEMPLATE => 'shop.shree-01-product',
             self::ETHNIC_PLUS_TEMPLATE => 'shop.ethnic-plus-01-product',
             self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-01-product',
+            self::SAANJ_RESORT_TEMPLATE => 'shop.aarohi-01-product',
             default => 'shop.product',
         };
     }

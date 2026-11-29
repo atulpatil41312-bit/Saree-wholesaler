@@ -28,6 +28,7 @@ class AarohiTemplateTest extends TestCase
             ->assertSeeText('Dress Templates')
             ->assertSeeText('AAROHI — Ethnic Fashion Boutique')
             ->assertSeeText('AAROHI Atelier — Quiet-Luxury Dress Boutique')
+            ->assertSeeText('SAANJ Resort — Light Layers Resortwear')
             ->assertSeeText('SHREE — Indian Ethnic Ready-to-Wear')
             ->assertSeeText('Ethnic Plus — Imperial Couture')
             ->assertSee('data-template-category="dresses"', false)
@@ -38,6 +39,7 @@ class AarohiTemplateTest extends TestCase
         $this->assertSame('dresses', Shop::templateCategories()[Shop::SHREE_TEMPLATE]);
         $this->assertSame('dresses', Shop::templateCategories()[Shop::ETHNIC_PLUS_TEMPLATE]);
         $this->assertSame('dresses', Shop::templateCategories()[Shop::DRESS_ATELIER_TEMPLATE]);
+        $this->assertSame('dresses', Shop::templateCategories()[Shop::SAANJ_RESORT_TEMPLATE]);
     }
 
     public function test_aarohi_renders_live_catalogue_for_retailers_and_wholesalers(): void
@@ -97,6 +99,29 @@ class AarohiTemplateTest extends TestCase
             ->assertSeeText('Dresses made for the')
             ->assertSeeText('moments they remember.')
             ->assertSeeText('AAROHI Atelier — Quiet-Luxury Dress Boutique');
+    }
+
+    public function test_saanj_resort_is_available_to_both_business_types_and_renders_resort_direction(): void
+    {
+        $this->assertTrue(Shop::supportsTemplateForType(Shop::SAANJ_RESORT_TEMPLATE, 'retailer'));
+        $this->assertTrue(Shop::supportsTemplateForType(Shop::SAANJ_RESORT_TEMPLATE, 'wholesaler'));
+        $this->assertSame('shop.saanj-resort', Shop::storefrontViewFor(Shop::SAANJ_RESORT_TEMPLATE));
+        $this->assertSame('shop.aarohi-01-product', Shop::productStorefrontViewFor(Shop::SAANJ_RESORT_TEMPLATE));
+
+        $owner = User::factory()->create(['role' => 'retailer']);
+        $shop = Shop::factory()->for($owner)->active()->create([
+            'type' => 'retailer',
+            'name' => 'Saanj Resort Test',
+            'slug' => 'saanj-resort-test',
+            'template' => Shop::SAANJ_RESORT_TEMPLATE,
+        ]);
+        $shop->settings()->create(['template_key' => Shop::SAANJ_RESORT_TEMPLATE]);
+
+        $this->get(route('retailer.shops.show', $shop))
+            ->assertOk()
+            ->assertSeeText('Light layers. Long afternoons.')
+            ->assertSeeText('Natural weaves, shaped by climate')
+            ->assertSeeText('SAANJ Resort — Light Layers Resortwear');
     }
 
     public function test_shree_renders_live_catalogue_for_retailers_and_wholesalers(): void
