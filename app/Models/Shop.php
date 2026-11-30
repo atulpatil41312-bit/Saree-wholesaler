@@ -59,6 +59,8 @@ class Shop extends Model
 
     public const SAANJ_RESORT_TEMPLATE = 'dress-02';
 
+    public const ZIVA_BRIDAL_TEMPLATE = 'dress-03';
+
     /** @var array<string, string> */
     public const TEMPLATES = [
         self::DEFAULT_TEMPLATE => 'WholeMarket Classic',
@@ -82,6 +84,7 @@ class Shop extends Model
         self::ETHNIC_PLUS_TEMPLATE => 'Ethnic Plus — Imperial Couture',
         self::DRESS_ATELIER_TEMPLATE => 'AAROHI Atelier — Quiet-Luxury Dress Boutique',
         self::SAANJ_RESORT_TEMPLATE => 'SAANJ Resort — Light Layers Resortwear',
+        self::ZIVA_BRIDAL_TEMPLATE => 'ZIVA Bridal Couture — Nocturnal Atelier',
     ];
 
     /** @var array<string, array{label: string, description: string, badge: string, asset_path: string, hero_image: string, hero_heading: string, hero_emphasis: string}> */
@@ -275,6 +278,15 @@ class Shop extends Model
             'hero_heading' => 'Light layers.',
             'hero_emphasis' => 'Long afternoons.',
         ],
+        self::ZIVA_BRIDAL_TEMPLATE => [
+            'label' => 'ZIVA Bridal Couture — Nocturnal Atelier',
+            'description' => 'A cinematic bridal couture storefront for made-to-measure gowns, reception edits and boutique wholesale appointments.',
+            'badge' => 'ZIVA BRIDAL COUTURE',
+            'asset_path' => 'templates/dress-models',
+            'hero_image' => 'dress-03.jpg',
+            'hero_heading' => 'Made for',
+            'hero_emphasis' => 'the entrance.',
+        ],
     ];
 
     /** @var array<string, 'sarees'|'dresses'> */
@@ -300,6 +312,7 @@ class Shop extends Model
         self::ETHNIC_PLUS_TEMPLATE => 'dresses',
         self::DRESS_ATELIER_TEMPLATE => 'dresses',
         self::SAANJ_RESORT_TEMPLATE => 'dresses',
+        self::ZIVA_BRIDAL_TEMPLATE => 'dresses',
     ];
 
     protected $attributes = [
@@ -361,6 +374,7 @@ class Shop extends Model
                 self::ETHNIC_PLUS_TEMPLATE,
                 self::DRESS_ATELIER_TEMPLATE,
                 self::SAANJ_RESORT_TEMPLATE,
+                self::ZIVA_BRIDAL_TEMPLATE,
             ],
             'wholesaler' => array_values(array_diff(array_keys(self::TEMPLATES), [
                 self::ROYAL_DRAPE_TEMPLATE,
@@ -402,6 +416,7 @@ class Shop extends Model
             self::ETHNIC_PLUS_TEMPLATE => 'shop.ethnic-plus-01',
             self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-atelier',
             self::SAANJ_RESORT_TEMPLATE => 'shop.saanj-resort',
+            self::ZIVA_BRIDAL_TEMPLATE => 'shop.ziva-bridal',
             default => 'shop.show',
         };
     }
@@ -425,6 +440,7 @@ class Shop extends Model
             self::ETHNIC_PLUS_TEMPLATE => 'shop.ethnic-plus-01-product',
             self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-01-product',
             self::SAANJ_RESORT_TEMPLATE => 'shop.aarohi-01-product',
+            self::ZIVA_BRIDAL_TEMPLATE => 'shop.aarohi-01-product',
             default => 'shop.product',
         };
     }

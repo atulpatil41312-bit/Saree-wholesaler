@@ -29,6 +29,7 @@ class AarohiTemplateTest extends TestCase
             ->assertSeeText('AAROHI — Ethnic Fashion Boutique')
             ->assertSeeText('AAROHI Atelier — Quiet-Luxury Dress Boutique')
             ->assertSeeText('SAANJ Resort — Light Layers Resortwear')
+            ->assertSeeText('ZIVA Bridal Couture — Nocturnal Atelier')
             ->assertSeeText('SHREE — Indian Ethnic Ready-to-Wear')
             ->assertSeeText('Ethnic Plus — Imperial Couture')
             ->assertSee('data-template-category="dresses"', false)
@@ -40,6 +41,7 @@ class AarohiTemplateTest extends TestCase
         $this->assertSame('dresses', Shop::templateCategories()[Shop::ETHNIC_PLUS_TEMPLATE]);
         $this->assertSame('dresses', Shop::templateCategories()[Shop::DRESS_ATELIER_TEMPLATE]);
         $this->assertSame('dresses', Shop::templateCategories()[Shop::SAANJ_RESORT_TEMPLATE]);
+        $this->assertSame('dresses', Shop::templateCategories()[Shop::ZIVA_BRIDAL_TEMPLATE]);
     }
 
     public function test_aarohi_renders_live_catalogue_for_retailers_and_wholesalers(): void
@@ -122,6 +124,30 @@ class AarohiTemplateTest extends TestCase
             ->assertSeeText('Light layers. Long afternoons.')
             ->assertSeeText('Natural weaves, shaped by climate')
             ->assertSeeText('SAANJ Resort — Light Layers Resortwear');
+    }
+
+    public function test_ziva_bridal_is_available_to_both_business_types_and_renders_couture_direction(): void
+    {
+        $this->assertTrue(Shop::supportsTemplateForType(Shop::ZIVA_BRIDAL_TEMPLATE, 'retailer'));
+        $this->assertTrue(Shop::supportsTemplateForType(Shop::ZIVA_BRIDAL_TEMPLATE, 'wholesaler'));
+        $this->assertSame('shop.ziva-bridal', Shop::storefrontViewFor(Shop::ZIVA_BRIDAL_TEMPLATE));
+        $this->assertSame('shop.aarohi-01-product', Shop::productStorefrontViewFor(Shop::ZIVA_BRIDAL_TEMPLATE));
+
+        $owner = User::factory()->create(['role' => 'retailer']);
+        $shop = Shop::factory()->for($owner)->active()->create([
+            'type' => 'retailer',
+            'name' => 'Ziva Bridal Test',
+            'slug' => 'ziva-bridal-test',
+            'template' => Shop::ZIVA_BRIDAL_TEMPLATE,
+        ]);
+        $shop->settings()->create(['template_key' => Shop::ZIVA_BRIDAL_TEMPLATE]);
+
+        $this->get(route('retailer.shops.show', $shop))
+            ->assertOk()
+            ->assertSeeText('Made for')
+            ->assertSeeText('the entrance.')
+            ->assertSeeText('The Reception Edit')
+            ->assertSeeText('ZIVA Bridal Couture — Nocturnal Atelier');
     }
 
     public function test_shree_renders_live_catalogue_for_retailers_and_wholesalers(): void
