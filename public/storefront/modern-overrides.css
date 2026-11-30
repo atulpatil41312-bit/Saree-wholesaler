@@ -431,3 +431,18 @@ body.wm-storefront-page .wm-site-footer {
 
 body.wm-storefront-page :is(.stp-header, .ve-header, .wta-header, .iw-header, .le-header, .me-header, .va-header, .dr-header, .mf-header, .rs-header, .wm header) a:hover,
 body.wm-storefront-page > header a:hover { color: var(--wm-modern-accent) !important; }
+
+/* ZIVA is an intentionally nocturnal storefront. Keep the shared modern
+ * palette from repainting its body and sticky header with the marketplace's
+ * light default surface. */
+body.wm-storefront-page.ziva-bridal-storefront {
+    --wm-modern-paper: #000;
+    --wm-modern-panel: #000;
+    background: #000 !important;
+}
+
+body.wm-storefront-page.ziva-bridal-storefront > header.ziva-header,
+body.wm-storefront-page.ziva-bridal-storefront .ziva-header,
+body.wm-storefront-page.ziva-bridal-storefront .ziva-footer {
+    background: #000 !important;
+}
