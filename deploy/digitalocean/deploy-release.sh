@@ -84,7 +84,6 @@ exec 9>"$app_root/.deploy.lock"
 flock -n 9 || die 'another deployment is already running.'
 
 [[ -f "$shared_dir/.env" ]] || die "server environment file is missing: $shared_dir/.env"
-[[ ! -e "$release_dir" ]] || die "release already exists: $release_id"
 
 if [[ -f "$deploy_config" ]]; then
     # This file is owned and maintained on the server. It is never copied from GitHub.
@@ -92,6 +91,23 @@ if [[ -f "$deploy_config" ]]; then
     # shellcheck disable=SC1090
     . "$deploy_config"
     set +a
+fi
+
+existing_release='false'
+if [[ -e "$release_dir" ]]; then
+    current_target=''
+    if [[ -L "$current_link" ]]; then
+        current_target="$(readlink -f -- "$current_link")"
+    fi
+
+    # A migration-enabled rerun may safely reuse only the release that is
+    # currently active. Any other existing release is still rejected so a
+    # typo or replay cannot overwrite an immutable release directory.
+    if [[ "$run_migrations" == 'true' && "$current_target" == "$release_dir" ]]; then
+        existing_release='true'
+    else
+        die "release already exists: $release_id"
+    fi
 fi
 
 if [[ -n "${WHOLEMARKET_HEALTH_URL:-}" && "$health_url" != "$WHOLEMARKET_HEALTH_URL" ]]; then
@@ -102,6 +118,29 @@ if [[ -n "${WHOLEMARKET_ARCHIVE_ROOT:-}" ]]; then
     archive_root="$(realpath -m -- "$WHOLEMARKET_ARCHIVE_ROOT")"
     archive_realpath="$(realpath -- "$archive")"
     [[ "$archive_realpath" == "$archive_root"/* ]] || die 'archive is outside the configured inbox.'
+fi
+
+if [[ "$existing_release" == 'true' ]]; then
+    [[ -n "${WHOLEMARKET_DB_BACKUP_COMMAND:-}" ]] || die 'migrations require WHOLEMARKET_DB_BACKUP_COMMAND in shared/deploy.env.'
+    bash -lc "$WHOLEMARKET_DB_BACKUP_COMMAND"
+
+    if ! (
+        cd "$release_dir"
+        php artisan migrate --force --no-interaction
+        php artisan optimize:clear --no-interaction
+        php artisan config:cache --no-interaction
+        php artisan route:cache --no-interaction
+        php artisan view:cache --no-interaction
+    ); then
+        die 'migration or cache refresh failed on the active release.'
+    fi
+
+    if ! curl --fail --silent --show-error --max-time 20 "$health_url" >/dev/null; then
+        die 'health check failed after migration on the active release.'
+    fi
+
+    printf 'Applied migrations to active release %s.\n' "$release_id"
+    exit 0
 fi
 
 while IFS= read -r path; do
