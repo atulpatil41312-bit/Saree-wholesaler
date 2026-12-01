@@ -61,6 +61,8 @@ class Shop extends Model
 
     public const ZIVA_BRIDAL_TEMPLATE = 'dress-03';
 
+    public const BOTANICA_EDIT_TEMPLATE = 'dress-04';
+
     /** @var array<string, string> */
     public const TEMPLATES = [
         self::DEFAULT_TEMPLATE => 'WholeMarket Classic',
@@ -85,6 +87,7 @@ class Shop extends Model
         self::DRESS_ATELIER_TEMPLATE => 'AAROHI Atelier — Quiet-Luxury Dress Boutique',
         self::SAANJ_RESORT_TEMPLATE => 'SAANJ Resort — Light Layers Resortwear',
         self::ZIVA_BRIDAL_TEMPLATE => 'ZIVA Bridal Couture — Nocturnal Atelier',
+        self::BOTANICA_EDIT_TEMPLATE => 'BOTANICA EDIT — Botanical Occasionwear Wholesale',
     ];
 
     /** @var array<string, array{label: string, description: string, badge: string, asset_path: string, hero_image: string, hero_heading: string, hero_emphasis: string}> */
@@ -287,6 +290,15 @@ class Shop extends Model
             'hero_heading' => 'Made for',
             'hero_emphasis' => 'the entrance.',
         ],
+        self::BOTANICA_EDIT_TEMPLATE => [
+            'label' => 'BOTANICA EDIT — Botanical Occasionwear Wholesale',
+            'description' => 'A botanical editorial wholesale storefront for floral occasionwear, boutique-ready capsules and clear trade enquiries.',
+            'badge' => 'BOTANICA EDIT',
+            'asset_path' => 'templates/dress-models',
+            'hero_image' => 'dress-04.jpg',
+            'hero_heading' => 'Botanical eveningwear,',
+            'hero_emphasis' => 'tailored for boutiques.',
+        ],
     ];
 
     /** @var array<string, 'sarees'|'dresses'> */
@@ -313,6 +325,7 @@ class Shop extends Model
         self::DRESS_ATELIER_TEMPLATE => 'dresses',
         self::SAANJ_RESORT_TEMPLATE => 'dresses',
         self::ZIVA_BRIDAL_TEMPLATE => 'dresses',
+        self::BOTANICA_EDIT_TEMPLATE => 'dresses',
     ];
 
     protected $attributes = [
@@ -375,6 +388,7 @@ class Shop extends Model
                 self::DRESS_ATELIER_TEMPLATE,
                 self::SAANJ_RESORT_TEMPLATE,
                 self::ZIVA_BRIDAL_TEMPLATE,
+                self::BOTANICA_EDIT_TEMPLATE,
             ],
             'wholesaler' => array_values(array_diff(array_keys(self::TEMPLATES), [
                 self::ROYAL_DRAPE_TEMPLATE,
@@ -417,6 +431,7 @@ class Shop extends Model
             self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-atelier',
             self::SAANJ_RESORT_TEMPLATE => 'shop.saanj-resort',
             self::ZIVA_BRIDAL_TEMPLATE => 'shop.ziva-bridal',
+            self::BOTANICA_EDIT_TEMPLATE => 'shop.botanica-edit',
             default => 'shop.show',
         };
     }
@@ -441,6 +456,7 @@ class Shop extends Model
             self::DRESS_ATELIER_TEMPLATE => 'shop.aarohi-01-product',
             self::SAANJ_RESORT_TEMPLATE => 'shop.aarohi-01-product',
             self::ZIVA_BRIDAL_TEMPLATE => 'shop.aarohi-01-product',
+            self::BOTANICA_EDIT_TEMPLATE => 'shop.aarohi-01-product',
             default => 'shop.product',
         };
     }

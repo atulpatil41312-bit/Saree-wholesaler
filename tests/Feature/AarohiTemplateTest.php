@@ -150,6 +150,42 @@ class AarohiTemplateTest extends TestCase
             ->assertSeeText('ZIVA Bridal Couture — Nocturnal Atelier');
     }
 
+    public function test_botanica_edit_is_available_to_both_business_types_and_renders_trade_catalogue(): void
+    {
+        $this->assertTrue(Shop::supportsTemplateForType(Shop::BOTANICA_EDIT_TEMPLATE, 'retailer'));
+        $this->assertTrue(Shop::supportsTemplateForType(Shop::BOTANICA_EDIT_TEMPLATE, 'wholesaler'));
+        $this->assertSame('dresses', Shop::templateCategories()[Shop::BOTANICA_EDIT_TEMPLATE]);
+        $this->assertSame('shop.botanica-edit', Shop::storefrontViewFor(Shop::BOTANICA_EDIT_TEMPLATE));
+        $this->assertSame('shop.aarohi-01-product', Shop::productStorefrontViewFor(Shop::BOTANICA_EDIT_TEMPLATE));
+
+        $owner = User::factory()->create(['role' => 'retailer']);
+        $shop = Shop::factory()->for($owner)->active()->create([
+            'type' => 'retailer',
+            'name' => 'Botanica Test Boutique',
+            'slug' => 'botanica-test-boutique',
+            'template' => Shop::BOTANICA_EDIT_TEMPLATE,
+        ]);
+        $shop->settings()->create(['template_key' => Shop::BOTANICA_EDIT_TEMPLATE]);
+        $category = $shop->categories()->create(['name' => 'Floral Occasionwear', 'slug' => 'floral-occasionwear']);
+        $shop->products()->create([
+            'category_id' => $category->id,
+            'name' => 'Camellia Organza Dress',
+            'slug' => 'camellia-organza-dress',
+            'code' => 'BE-101',
+            'wholesale_price' => 1899,
+            'minimum_order_quantity' => 6,
+            'pack_size' => 'Set of 6',
+            'availability' => 'available',
+        ]);
+
+        $this->get(route('retailer.shops.show', $shop))
+            ->assertOk()
+            ->assertSeeText('Botanical eveningwear')
+            ->assertSeeText('Wholesale key styles')
+            ->assertSeeText('Camellia Organza Dress')
+            ->assertSeeText('BOTANICA EDIT — Botanical Occasionwear Wholesale');
+    }
+
     public function test_shree_renders_live_catalogue_for_retailers_and_wholesalers(): void
     {
         foreach (['retailer', 'wholesaler'] as $type) {
