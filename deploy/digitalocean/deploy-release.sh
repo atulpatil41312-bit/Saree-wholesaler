@@ -14,6 +14,36 @@ die() {
     exit 1
 }
 
+backup_database() {
+    if [[ -n "${WHOLEMARKET_DB_BACKUP_COMMAND:-}" ]]; then
+        bash -lc "$WHOLEMARKET_DB_BACKUP_COMMAND"
+        return
+    fi
+
+    # WholeMarket's current production configuration uses SQLite. Keep a
+    # safe default for that deployment while still failing closed for any
+    # other database unless the server supplies an explicit backup command.
+    local database_path="${WHOLEMARKET_DB_PATH:-$shared_dir/database.sqlite}"
+    local backup_dir="${WHOLEMARKET_DB_BACKUP_DIR:-$shared_dir/database-backups}"
+    local backup_path
+
+    [[ -f "$database_path" ]] || die 'migrations require WHOLEMARKET_DB_BACKUP_COMMAND for non-SQLite deployments.'
+    mkdir -p "$backup_dir"
+    backup_path="$backup_dir/database.sqlite.$(date -u +%Y%m%dT%H%M%SZ).bak"
+    cp -p -- "$database_path" "$backup_path"
+    chmod 0660 -- "$backup_path"
+
+    # Keep the seven newest fallback snapshots to avoid unbounded disk use.
+    mapfile -t old_backups < <(
+        find "$backup_dir" -maxdepth 1 -type f -name 'database.sqlite.*.bak' -printf '%T@ %p\n' \
+            | sort -nr \
+            | awk 'NR > 7 { sub(/^[^ ]+ /, ""); print }'
+    )
+    for old_backup in "${old_backups[@]}"; do
+        rm -f -- "$old_backup"
+    done
+}
+
 archive=''
 release_id=''
 app_root=''
@@ -121,8 +151,7 @@ if [[ -n "${WHOLEMARKET_ARCHIVE_ROOT:-}" ]]; then
 fi
 
 if [[ "$existing_release" == 'true' ]]; then
-    [[ -n "${WHOLEMARKET_DB_BACKUP_COMMAND:-}" ]] || die 'migrations require WHOLEMARKET_DB_BACKUP_COMMAND in shared/deploy.env.'
-    bash -lc "$WHOLEMARKET_DB_BACKUP_COMMAND"
+    backup_database
 
     if ! (
         cd "$release_dir"
@@ -171,8 +200,7 @@ fi
 ln -s "$shared_dir/storage/app/public" "$temporary_dir/public/storage"
 
 if [[ "$run_migrations" == 'true' ]]; then
-    [[ -n "${WHOLEMARKET_DB_BACKUP_COMMAND:-}" ]] || die 'migrations require WHOLEMARKET_DB_BACKUP_COMMAND in shared/deploy.env.'
-    bash -lc "$WHOLEMARKET_DB_BACKUP_COMMAND"
+    backup_database
     php "$temporary_dir/artisan" migrate --force --no-interaction
 fi
 
