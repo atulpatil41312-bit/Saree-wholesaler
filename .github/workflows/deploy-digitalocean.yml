@@ -241,25 +241,43 @@ jobs:
           test -f deploy/digitalocean/deploy-release.sh
           (cd release && sha256sum --check "$(basename "$checksum")")
 
-          scp \
+          scp_options=(
             -P "$DEPLOY_PORT" \
             -o BatchMode=yes \
             -o IdentitiesOnly=no \
             -o IdentityAgent="$SSH_AUTH_SOCK" \
             -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="${{ steps.ssh.outputs.known_hosts_file }}" \
-            -o ConnectTimeout=15 \
+            -o ConnectTimeout=20 \
+            -o ConnectionAttempts=3 \
+            -o ServerAliveInterval=15 \
+            -o ServerAliveCountMax=3
+          )
+
+          upload_with_retry() {
+            local source="$1"
+            local destination="$2"
+            local attempt
+
+            for attempt in 1 2 3; do
+              if scp "${scp_options[@]}" "$source" "$destination"; then
+                return 0
+              fi
+
+              if ((attempt < 3)); then
+                echo "SSH upload attempt $attempt failed; retrying in $((attempt * 10)) seconds."
+                sleep $((attempt * 10))
+              fi
+            done
+
+            return 1
+          }
+
+          upload_with_retry \
             "$archive" \
             "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_INBOX%/}/"
 
-          scp \
-            -P "$DEPLOY_PORT" \
-            -o BatchMode=yes \
-            -o IdentitiesOnly=no \
-            -o IdentityAgent="$SSH_AUTH_SOCK" \
-            -o StrictHostKeyChecking=yes \
-            -o UserKnownHostsFile="${{ steps.ssh.outputs.known_hosts_file }}" \
-            -o ConnectTimeout=15 \
+          upload_with_retry \
             deploy/digitalocean/deploy-release.sh \
             "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_INBOX%/}/$deploy_script"
 
@@ -280,21 +298,37 @@ jobs:
             --health-url "$DEPLOY_HEALTH_URL" \
             --run-migrations "$RUN_MIGRATIONS"
 
-          if ! remote_output="$(ssh \
+          ssh_options=(
             -p "$DEPLOY_PORT" \
             -o BatchMode=yes \
             -o IdentitiesOnly=no \
             -o IdentityAgent="$SSH_AUTH_SOCK" \
             -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="${{ steps.ssh.outputs.known_hosts_file }}" \
-            -o ConnectTimeout=15 \
+            -o ConnectTimeout=20 \
+            -o ConnectionAttempts=3 \
+            -o ServerAliveInterval=15 \
+            -o ServerAliveCountMax=3
+          )
+
+          remote_output=''
+          for attempt in 1 2 3; do
+            if remote_output="$(ssh "${ssh_options[@]}" \
             "$DEPLOY_USER@$DEPLOY_HOST" \
             "$remote_command" 2>&1)"; then
-            printf '%s\n' "$remote_output"
-            diagnostic="$(printf '%s' "$remote_output" | tail -n 8 | tr '\r\n' ' ' | sed 's/%/%25/g')"
-            echo "::error title=Remote deployment failed::$diagnostic"
-            exit 1
-          fi
+              break
+            fi
+
+            if ((attempt == 3)) || ! grep -Eq 'banner exchange|kex_exchange_identification|Connection timed out' <<<"$remote_output"; then
+              printf '%s\n' "$remote_output"
+              diagnostic="$(printf '%s' "$remote_output" | tail -n 8 | tr '\r\n' ' ' | sed 's/%/%25/g')"
+              echo "::error title=Remote deployment failed::$diagnostic"
+              exit 1
+            fi
+
+            echo "SSH activation handshake attempt $attempt failed; retrying in $((attempt * 10)) seconds."
+            sleep $((attempt * 10))
+          done
           printf '%s\n' "$remote_output"
 
           curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 20 "$DEPLOY_HEALTH_URL" >/dev/null
