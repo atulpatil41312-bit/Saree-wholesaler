@@ -110,6 +110,12 @@ class WholeMarketPlatformTest extends TestCase
         $this->assertSame('expired', $retailer->subscriptions()->sole()->fresh()->status);
     }
 
+    public function test_pro_plan_defaults_to_ten_retailer_sponsorship_slots(): void
+    {
+        $this->assertSame(10, config('wholemarket.sponsorship.active_slots'));
+        $this->assertSame(10, config('wholemarket.plans.pro.limits.sponsored_retailer_limit'));
+    }
+
     public function test_billing_event_recording_is_idempotent_and_pwa_does_not_cache_auth_or_dashboard_html(): void
     {
         $billing = app(ManualBillingService::class);

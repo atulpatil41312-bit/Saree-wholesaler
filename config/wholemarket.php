@@ -7,7 +7,7 @@ return [
     ],
 
     'sponsorship' => [
-        'active_slots' => (int) env('WHOLEMARKET_PRO_RETAILER_SLOTS', 20),
+        'active_slots' => min(10, max(0, (int) env('WHOLEMARKET_PRO_RETAILER_SLOTS', 10))),
         'invitation_days' => 7,
         'allowed_terms' => [30, 60, 90],
         'grace_days' => 7,
@@ -48,7 +48,7 @@ return [
                 'category_limit' => 50,
                 'product_image_limit' => 6,
                 'staff_limit' => 2,
-                'sponsored_retailer_limit' => (int) env('WHOLEMARKET_PRO_RETAILER_SLOTS', 20),
+                'sponsored_retailer_limit' => min(10, max(0, (int) env('WHOLEMARKET_PRO_RETAILER_SLOTS', 10))),
             ],
         ],
         'retailer-basic' => [

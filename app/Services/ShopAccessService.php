@@ -67,6 +67,13 @@ class ShopAccessService
             $limits['template_keys'] = $subscription->planVersion->template_keys;
         }
 
+        if ($shop->isWholesaler()) {
+            $limits['sponsored_retailer_limit'] = min(
+                (int) ($limits['sponsored_retailer_limit'] ?? 0),
+                (int) config('wholemarket.sponsorship.active_slots', 10),
+            );
+        }
+
         return $limits;
     }
 
