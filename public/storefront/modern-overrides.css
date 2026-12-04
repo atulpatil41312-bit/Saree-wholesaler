@@ -361,6 +361,8 @@ html.wm-motion-ready body.wm-storefront-page .wm-reveal.is-visible {
     body.wm-storefront-page :is(.primary, .stp-primary, .ve-primary, .wta-button, .iw-primary, .le-primary, .wm .button),
     body.wm-storefront-page :is(.product, .stp-product, .ve-product, .wta-product-card, .iw-product, .le-product, .wm .card),
     html.wm-motion-ready body.wm-storefront-page .wm-reveal {
+        opacity: 1;
+        transform: none;
         transition: none !important;
     }
 }

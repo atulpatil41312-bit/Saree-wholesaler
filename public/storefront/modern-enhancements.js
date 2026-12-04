@@ -152,7 +152,15 @@
         });
 
         const revealTargets = document.querySelectorAll('main > section, .wm-site-footer');
-        if ('IntersectionObserver' in window) {
+        const reducedMotion = typeof window.matchMedia === 'function'
+            && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealImmediately = (target) => {
+            target.classList.add('wm-reveal', 'is-visible');
+        };
+
+        if (reducedMotion) {
+            revealTargets.forEach(revealImmediately);
+        } else if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver((entries, instance) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
@@ -163,10 +171,15 @@
             }, { threshold: .12 });
             revealTargets.forEach((target) => {
                 target.classList.add('wm-reveal');
-                observer.observe(target);
+                if (target.getBoundingClientRect().top < window.innerHeight * 1.1) {
+                    // Keep the first viewport readable; animate only content below it.
+                    target.classList.add('is-visible');
+                } else {
+                    observer.observe(target);
+                }
             });
         } else {
-            revealTargets.forEach((target) => target.classList.add('is-visible'));
+            revealTargets.forEach(revealImmediately);
         }
     };
 
