@@ -321,6 +321,13 @@ html.wm-motion-ready body.wm-storefront-page .wm-reveal.is-visible {
     transform: none;
 }
 
+/* The first viewport should be readable immediately; reserve motion for scroll reveals. */
+html.wm-motion-ready body.wm-storefront-page .wm-reveal.wm-reveal-instant {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
 @media (max-width: 760px) {
     body.wm-storefront-page :is(.hero, .stp-hero, .ve-hero, .wta-hero, .iw-hero, .le-hero, .me-hero, .va-hero, .wm .hero) {
         border-radius: 15px;

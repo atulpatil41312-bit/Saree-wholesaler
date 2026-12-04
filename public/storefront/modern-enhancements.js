@@ -155,7 +155,7 @@
         const reducedMotion = typeof window.matchMedia === 'function'
             && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const revealImmediately = (target) => {
-            target.classList.add('wm-reveal', 'is-visible');
+            target.classList.add('wm-reveal', 'is-visible', 'wm-reveal-instant');
         };
 
         if (reducedMotion) {
@@ -173,7 +173,7 @@
                 target.classList.add('wm-reveal');
                 if (target.getBoundingClientRect().top < window.innerHeight * 1.1) {
                     // Keep the first viewport readable; animate only content below it.
-                    target.classList.add('is-visible');
+                    revealImmediately(target);
                 } else {
                     observer.observe(target);
                 }
