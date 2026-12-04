@@ -1,0 +1,482 @@
+/*
+ * WholeMarket storefront clarity layer.
+ *
+ * The catalogue templates intentionally have different visual identities, but
+ * they all need the same baseline: centered content, readable labels, no
+ * clipped words, and predictable behaviour on narrow screens.  This file is
+ * loaded last by layouts.storefront so it can correct template-specific edge
+ * cases without flattening the designs.
+ */
+
+body.wm-storefront-page {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+body.wm-storefront-page :where(main, section, header, footer, nav, article, form, div) {
+    min-width: 0;
+}
+
+body.wm-storefront-page :where(h1, h2, h3, h4, p, a, span, strong, small, button, label, dt, dd) {
+    overflow-wrap: anywhere;
+}
+
+body.wm-storefront-page :where(h1, h2, h3, h4) {
+    text-wrap: balance;
+    overflow: visible;
+}
+
+body.wm-storefront-page :where([id]) {
+    scroll-margin-top: 7.5rem;
+}
+
+/* Keep section shells centred even when a template supplies a full-bleed
+ * background or a very wide desktop rule. */
+body.wm-storefront-page :is(
+    .aarohi-section,
+    .atelier-collections,
+    .atelier-silhouettes,
+    .ziva-chapter,
+    .botanica-section,
+    .saanj-section,
+    .saanj-wholesale,
+    .ep-section,
+    .shree-section,
+    .va-section,
+    .iw-wrap,
+    .le-wrap,
+    .me-section,
+    .mf-section,
+    .rs-section,
+    .stp-edits,
+    .stp-collection,
+    .ve-edits,
+    .ve-collection,
+    .wta-section,
+    .category-section,
+    .collection,
+    .wm .wrap
+) {
+    margin-inline: auto;
+}
+
+/* Keep heading content shrinkable and balanced in every template. */
+body.wm-storefront-page :is(
+    .aarohi-section-head,
+    .atelier-section-heading,
+    .ziva-chapter-heading,
+    .botanica-section-heading,
+    .saanj-section-heading,
+    .ep-section-heading,
+    .shree-section-head,
+    .va-section-head,
+    .iw-section-heading,
+    .le-section-heading,
+    .me-heading-row,
+    .mf-heading,
+    .rs-section-head,
+    .stp-section-heading,
+    .ve-section-heading,
+    .ve-collection-heading,
+    .wta-section-heading,
+    .wm-section-head,
+    .wm .section-head,
+    .category-heading
+) {
+    min-width: 0;
+}
+
+body.wm-storefront-page :is(
+    .aarohi-section-head,
+    .atelier-section-heading,
+    .botanica-section-heading,
+    .saanj-section-heading,
+    .ep-section-heading,
+    .shree-section-head,
+    .va-section-head,
+    .iw-section-heading,
+    .le-section-heading,
+    .me-heading-row,
+    .mf-heading,
+    .rs-section-head,
+    .stp-section-heading,
+    .ve-section-heading,
+    .ve-collection-heading,
+    .wta-section-heading,
+    .wm-section-head,
+    .wm .section-head
+) {
+    min-width: 0;
+}
+
+body.wm-storefront-page :is(
+    .aarohi-section-head > p,
+    .atelier-section-heading > p,
+    .ziva-chapter-heading > p,
+    .botanica-section-heading > p,
+    .saanj-section-heading p,
+    .ep-section-heading > p,
+    .shree-section-head > p,
+    .va-section-head > p,
+    .iw-section-heading > p,
+    .le-section-heading > p,
+    .me-heading-row > p,
+    .mf-heading > p,
+    .rs-section-head > p,
+    .stp-section-heading > p,
+    .ve-section-heading > p,
+    .ve-collection-heading > p,
+    .wta-section-heading > p,
+    .wm-section-head > p,
+    .wm .section-head > p,
+    .wm .section-head .muted
+) {
+    max-width: 58ch;
+    overflow-wrap: anywhere;
+}
+
+body.wm-storefront-page :is(
+    .aarohi-section-head h2,
+    .atelier-section-heading h2,
+    .ziva-chapter-heading h2,
+    .botanica-section-heading h2,
+    .saanj-section-heading h2,
+    .ep-section-heading h2,
+    .shree-section-head h2,
+    .va-section-head h2,
+    .iw-section-heading h2,
+    .le-section-heading h2,
+    .me-heading-row h2,
+    .mf-heading h2,
+    .rs-section-head h2,
+    .stp-section-heading h2,
+    .ve-section-heading h2,
+    .ve-collection-heading h2,
+    .wta-section-heading h2,
+    .wm-section-head h2,
+    .wm .section-head h2,
+    .category-heading h2
+) {
+    max-width: 100%;
+}
+
+/* Category and collection introductions are centred as a group.  Catalogue,
+ * story and enquiry headings keep their original editorial split. */
+body.wm-storefront-page :is(
+    #categories > .aarohi-section-head,
+    #categories > .saanj-section-heading,
+    #categories > .ep-section-heading,
+    #categories > .iw-section-heading,
+    #categories > .le-section-heading,
+    #categories > .mf-heading,
+    #categories > .rs-section-head,
+    #categories > .category-heading,
+    #categories > .section-head,
+    #categories > .wm-section-head,
+    #edits > .stp-section-heading,
+    #edits > .ve-section-heading,
+    #silhouettes > .atelier-section-heading,
+    #silhouettes > .shree-section-head,
+    #va-categories > .va-section-head,
+    #collections > .atelier-section-heading,
+    #collections > .mf-heading,
+    #collections > .botanica-section-heading,
+    #occasions > .botanica-section-heading,
+    #reception-edit > .ziva-chapter-heading,
+    #bridesmaid-edit > .ziva-chapter-heading,
+    .wta-featured > .wta-section-heading,
+    .me-section:has(.me-category-grid) > .me-heading-row,
+    .mf-section:has(.mf-category-grid) > .mf-heading,
+    .rs-section:has(.rs-category-grid) > .rs-section-head,
+    .wm #categories > .section-head,
+    .category-section > .category-heading
+) {
+    align-items: center;
+    display: grid;
+    gap: .8rem;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    margin-inline: auto;
+    text-align: center;
+}
+
+body.wm-storefront-page :is(
+    .wm #categories > .eyebrow,
+    .wm #categories > h2
+) {
+    margin-inline: auto;
+    text-align: center;
+}
+
+body.wm-storefront-page :is(
+    #categories > .aarohi-section-head > p,
+    #categories > .saanj-section-heading p,
+    #categories > .ep-section-heading > p,
+    #categories > .iw-section-heading > p,
+    #categories > .le-section-heading > p,
+    #categories > .mf-heading > p,
+    #categories > .rs-section-head > p,
+    #categories > .section-head > p,
+    #categories > .wm-section-head > p,
+    #edits > .stp-section-heading > p,
+    #edits > .ve-section-heading > p,
+    #silhouettes > .atelier-section-heading > p,
+    #silhouettes > .shree-section-head > p,
+    #va-categories > .va-section-head > p,
+    #collections > .atelier-section-heading > p,
+    #collections > .mf-heading > p,
+    #collections > .botanica-section-heading > p,
+    #occasions > .botanica-section-heading > p,
+    #reception-edit > .ziva-chapter-heading > p,
+    #bridesmaid-edit > .ziva-chapter-heading > p,
+    .wta-featured > .wta-section-heading > p,
+    .me-section:has(.me-category-grid) > .me-heading-row > p,
+    .mf-section:has(.mf-category-grid) > .mf-heading > p,
+    .rs-section:has(.rs-category-grid) > .rs-section-head > p,
+    .wm #categories > .section-head > p,
+    .category-section > .category-heading > p
+) {
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* Let the number of cards determine the number of centred columns.  Empty
+ * auto-fit tracks collapse, so small category sets do not inherit an empty
+ * column from a larger template variant. */
+@media (min-width: 761px) {
+    body.wm-storefront-page :is(
+        .aarohi-category-grid,
+        .atelier-collection-grid,
+        .atelier-silhouette-grid,
+        .ziva-collection-grid,
+        .ziva-reception-grid,
+        .ziva-party-grid,
+        .botanica-capsules,
+        .botanica-occasion-grid,
+        .saanj-category-grid,
+        .ep-category-grid,
+        .shree-silhouette-grid,
+        .iw-category-grid,
+        .le-category-grid,
+        .me-category-grid,
+        .me-weave-grid,
+        .me-essential-grid,
+        .mf-category-grid,
+        .rs-category-grid,
+        .stp-edit-grid,
+        .ve-category-grid,
+        .va-category-grid,
+        .wta-collection-grid,
+        .category-grid,
+        .wm .categories
+    ) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        justify-content: center;
+    }
+}
+
+body.wm-storefront-page :is(
+    .aarohi-category-card,
+    .atelier-collection-card,
+    .atelier-silhouette-card,
+    .botanica-capsule,
+    .botanica-occasion-grid a,
+    .saanj-category-card,
+    .ep-category-card,
+    .shree-silhouette-card,
+    .iw-category-card,
+    .le-category-card,
+    .me-category-card,
+    .mf-category-card,
+    .rs-category,
+    .stp-edit-card,
+    .ve-category-tile,
+    .va-category,
+    .wta-collection-card,
+    .category-tile,
+    .wm .category
+) {
+    min-width: 0;
+}
+
+/* Overlay labels get enough width and line-height to show the complete name
+ * even when a shop uses a long regional or fabric category. */
+body.wm-storefront-page :is(
+    .aarohi-category-card > span,
+    .atelier-collection-card h3,
+    .atelier-silhouette-copy h3,
+    .ziva-collection-card__copy h3,
+    .ziva-party-card h3,
+    .botanica-capsule h3,
+    .botanica-occasion-grid h3,
+    .saanj-category-card__copy h3,
+    .ep-category-card strong,
+    .shree-silhouette-card > span,
+    .iw-category-card > span,
+    .le-category-card > span,
+    .me-category-card > span,
+    .mf-category-copy,
+    .rs-category > span,
+    .stp-edit-card > span,
+    .ve-category-tile > span,
+    .va-category-image strong,
+    .wta-collection-card > span,
+    .category-tile > span,
+    .wm .category > span
+) {
+    max-width: calc(100% - 2rem);
+    text-wrap: balance;
+}
+
+body.wm-storefront-page :is(
+    .aarohi-category-card > span,
+    .iw-category-card > span,
+    .le-category-card > span,
+    .me-category-card > span,
+    .mf-category-copy,
+    .rs-category > span,
+    .stp-edit-card > span,
+    .ve-category-tile > span,
+    .va-category-image strong,
+    .wta-collection-card > span,
+    .category-tile > span,
+    .wm .category > span
+) {
+    text-align: center;
+}
+
+body.wm-storefront-page :is(
+    .aarohi-category-card strong,
+    .atelier-collection-card h3,
+    .atelier-silhouette-copy h3,
+    .botanica-capsule h3,
+    .botanica-occasion-grid h3,
+    .saanj-category-card__copy h3,
+    .ep-category-card strong,
+    .shree-silhouette-card strong,
+    .iw-category-card,
+    .le-category-card,
+    .me-category-card span,
+    .mf-category-copy strong,
+    .rs-category strong,
+    .stp-edit-card b,
+    .ve-category-tile b,
+    .va-category-image strong,
+    .wta-collection-card > span,
+    .category-tile b,
+    .wm .category > span
+) {
+    line-height: 1.2;
+}
+
+/* Small uppercase labels are still readable on high-density screens. */
+body.wm-storefront-page :is(
+    .aarohi-category-card small,
+    .iw-category-card small,
+    .le-category-card small,
+    .mf-category-copy small,
+    .rs-category small,
+    .stp-edit-card small,
+    .wta-collection-card small,
+    .category-tile small
+) {
+    font-size: max(.68rem, .7em);
+    line-height: 1.35;
+}
+
+/* Long navigation and filter labels should wrap rather than push the page
+ * outside the viewport. */
+body.wm-storefront-page :is(
+    .stp-nav,
+    .ve-nav,
+    .wta-nav,
+    .iw-nav,
+    .le-nav,
+    .me-nav,
+    .va-nav,
+    .mf-nav,
+    .rs-nav,
+    .saanj-nav,
+    .botanica-nav,
+    .ziva-nav,
+    .atelier-nav,
+    .wm nav
+) {
+    min-width: 0;
+}
+
+body.wm-storefront-page :is(
+    .stp-nav a,
+    .ve-nav a,
+    .wta-nav a,
+    .iw-nav a,
+    .le-nav a,
+    .me-nav a,
+    .va-nav a,
+    .mf-nav a,
+    .rs-nav a,
+    .saanj-nav a,
+    .botanica-nav a,
+    .ziva-nav a,
+    .atelier-nav a,
+    .wm nav a
+) {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+    body.wm-storefront-page :where([id]) {
+        scroll-margin-top: 5.5rem;
+    }
+
+    body.wm-storefront-page :is(
+        .aarohi-category-grid,
+        .atelier-collection-grid,
+        .atelier-silhouette-grid,
+        .ziva-collection-grid,
+        .ziva-reception-grid,
+        .ziva-party-grid,
+        .ep-category-grid,
+        .shree-silhouette-grid,
+        .iw-category-grid,
+        .le-category-grid,
+        .me-category-grid,
+        .me-weave-grid,
+        .me-essential-grid,
+        .mf-category-grid,
+        .rs-category-grid,
+        .stp-edit-grid,
+        .va-category-grid,
+        .wta-collection-grid,
+        .category-grid,
+        .wm .categories
+    ) {
+        justify-items: stretch;
+    }
+
+    body.wm-storefront-page :is(
+        .aarohi-category-card > span,
+        .iw-category-card > span,
+        .le-category-card > span,
+        .me-category-card > span,
+        .mf-category-copy,
+        .rs-category > span,
+        .stp-edit-card > span,
+        .ve-category-tile > span,
+        .va-category-image strong,
+        .wta-collection-card > span,
+        .category-tile > span,
+        .wm .category > span
+    ) {
+        max-width: calc(100% - 1.25rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.wm-storefront-page *,
+    body.wm-storefront-page *::before,
+    body.wm-storefront-page *::after {
+        scroll-behavior: auto !important;
+    }
+}
