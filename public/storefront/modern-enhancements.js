@@ -64,13 +64,15 @@
             const slides = document.createElement('div');
             slides.className = 'wm-hero-carousel__slides';
             slides.setAttribute('aria-label', 'Featured saree images');
+            const initialSlideIndex = index % sources.length;
 
             sources.forEach((source, slideIndex) => {
                 const image = document.createElement('img');
-                image.className = 'wm-hero-carousel__slide' + (slideIndex === 0 ? ' is-active' : '');
+                image.className = 'wm-hero-carousel__slide'
+                    + (slideIndex === initialSlideIndex ? ' is-active wm-hero-carousel__slide--initial' : '');
                 image.src = source;
-                image.alt = slideIndex === 0 ? (original.alt || 'Featured saree') : '';
-                image.loading = slideIndex === 0 ? 'eager' : 'lazy';
+                image.alt = slideIndex === initialSlideIndex ? (original.alt || 'Featured saree') : '';
+                image.loading = slideIndex === initialSlideIndex ? 'eager' : 'lazy';
                 image.decoding = 'async';
                 slides.appendChild(image);
             });
@@ -97,7 +99,7 @@
             hero.prepend(slides, controls);
 
             const slideElements = Array.from(slides.children);
-            let activeIndex = 0;
+            let activeIndex = initialSlideIndex;
             let timer = null;
 
             const render = (nextIndex) => {
@@ -143,7 +145,7 @@
                 }
             });
 
-            render(index % slideElements.length);
+            render(initialSlideIndex);
             start();
         };
 
