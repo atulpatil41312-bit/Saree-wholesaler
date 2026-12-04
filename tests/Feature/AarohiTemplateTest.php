@@ -44,6 +44,29 @@ class AarohiTemplateTest extends TestCase
         $this->assertSame('dresses', Shop::templateCategories()[Shop::ZIVA_BRIDAL_TEMPLATE]);
     }
 
+    public function test_every_dress_template_exposes_the_dashboard_whatsapp_number(): void
+    {
+        foreach (array_keys(array_filter(
+            Shop::templateCategories(),
+            fn (string $category): bool => $category === 'dresses',
+        )) as $index => $template) {
+            $owner = User::factory()->create(['role' => 'retailer']);
+            $shop = Shop::factory()->for($owner)->active()->create([
+                'type' => 'retailer',
+                'name' => 'Dress WhatsApp Test '.$index,
+                'slug' => 'dress-whatsapp-test-'.$index,
+                'template' => $template,
+                'whatsapp' => '+91 (98765) 43210',
+            ]);
+            $shop->settings()->create(['template_key' => $template]);
+
+            $this->get(route('retailer.shops.show', $shop))
+                ->assertOk()
+                ->assertSee('https://wa.me/919876543210', false)
+                ->assertSee('wm-whatsapp-float', false);
+        }
+    }
+
     public function test_aarohi_renders_live_catalogue_for_retailers_and_wholesalers(): void
     {
         foreach (['retailer', 'wholesaler'] as $type) {
