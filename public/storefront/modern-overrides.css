@@ -159,6 +159,13 @@ body.wm-storefront-page :is(.primary, .stp-primary, .ve-primary, .wta-button, .i
     transform: scale(1);
 }
 
+/* Do not fade the first hero frame; later slides still cross-fade normally. */
+.wm-hero-carousel__slide:first-child.is-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: none;
+}
+
 .wm-hero-carousel__controls {
     position: absolute;
     z-index: 4;
