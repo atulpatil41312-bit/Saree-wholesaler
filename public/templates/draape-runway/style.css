@@ -117,8 +117,49 @@ body.draape-runway .wm-product-action-secondary:hover {
 }
 
 @media (max-width: 767px) {
+    /* Keep the fixed/sticky mobile header inside the visual viewport.  The
+     * Tailwind utility row is intentionally compact on small screens, but
+     * without an explicit width it can grow to the intrinsic width of the
+     * action links and clip the brand or CTA at the right edge. */
+    body.draape-runway .dr-header > div:nth-child(2) {
+        width: 100%;
+        max-width: 100%;
+        margin-inline: 0;
+        box-sizing: border-box;
+        gap: 8px;
+        padding-inline: 12px;
+        overflow: hidden;
+    }
+
+    body.draape-runway .dr-header > div:nth-child(2) > a:first-child {
+        flex: 1 1 auto;
+        max-width: calc(100% - 164px);
+    }
+
+    body.draape-runway .dr-header > div:nth-child(2) > a:first-child > span:last-child {
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body.draape-runway .dr-header .dr-actions {
+        flex: 0 0 auto;
+        gap: 4px;
+        min-width: 0;
+    }
+
     body.draape-runway .dr-header .dr-actions a {
         padding-inline: 10px;
+    }
+
+    body.draape-runway .dr-header .dr-actions a:last-child {
+        max-width: 132px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding-inline: 8px;
     }
 }
 

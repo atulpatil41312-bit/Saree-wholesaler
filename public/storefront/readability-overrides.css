@@ -426,6 +426,30 @@ body.wm-storefront-page :is(
 }
 
 @media (max-width: 760px) {
+    /* Mobile safety net shared by all saree and dress storefront templates.
+     * Keep template-specific art direction intact while preventing utility
+     * rows, media, and form controls from creating a clipped first viewport. */
+    body.wm-storefront-page :where(header, main, footer, section, article, form) {
+        max-width: 100%;
+    }
+
+    body.wm-storefront-page :where(header) {
+        overflow-x: clip;
+    }
+
+    body.wm-storefront-page :where(header > div) {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    body.wm-storefront-page :where(img, video, canvas) {
+        max-width: 100%;
+    }
+
+    body.wm-storefront-page :where(input, select, textarea, button) {
+        max-width: 100%;
+    }
+
     body.wm-storefront-page :where([id]) {
         scroll-margin-top: 5.5rem;
     }
