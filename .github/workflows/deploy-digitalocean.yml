@@ -228,6 +228,59 @@ jobs:
           echo "key_file=$key_file" >> "$GITHUB_OUTPUT"
           echo "known_hosts_file=$known_hosts_file" >> "$GITHUB_OUTPUT"
 
+      - name: Inspect and recover web runtime
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          ssh_options=(
+            -p "$DEPLOY_PORT"
+            -o BatchMode=yes
+            -o IdentitiesOnly=no
+            -o IdentityAgent="$SSH_AUTH_SOCK"
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="${{ steps.ssh.outputs.known_hosts_file }}"
+            -o ConnectTimeout=20
+            -o ConnectionAttempts=3
+            -o ServerAliveInterval=15
+            -o ServerAliveCountMax=3
+          )
+
+          # A saturated PHP pool can leave the public site returning 504s even
+          # while nginx itself is still reachable. Take a safe snapshot and,
+          # when the deploy account has the explicitly configured passwordless
+          # permission, restart only PHP-FPM to release stuck workers. Never
+          # restart the database or unrelated applications from deployment.
+          if ! ssh "${ssh_options[@]}" "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' <<'REMOTE'
+          set -u
+
+          echo '--- production runtime snapshot ---'
+          date -u +%FT%TZ || true
+          uptime || true
+          free -h || true
+          ps -eo pid,user,%cpu,%mem,rss,stat,etime,comm --sort=-%cpu | head -n 15 || true
+
+          available_mb="$(free -m 2>/dev/null | awk '/^Mem:/ {print $7}')"
+          if [[ "$available_mb" =~ ^[0-9]+$ ]] && ((available_mb < 160)); then
+              echo "Low available memory detected: ${available_mb}MiB"
+              if sudo -n true 2>/dev/null && sudo -n systemctl is-active --quiet php8.3-fpm; then
+                  echo 'Restarting PHP-FPM to release saturated workers.'
+                  sudo -n systemctl restart php8.3-fpm
+              else
+                  echo 'Passwordless PHP-FPM restart is not permitted for the deploy account.'
+              fi
+          else
+              echo "Available memory is ${available_mb:-unknown}MiB; no PHP-FPM restart requested."
+          fi
+
+          if sudo -n true 2>/dev/null; then
+              sudo -n systemctl reload nginx || true
+          fi
+          REMOTE
+          then
+            echo '::warning title=Runtime diagnostics unavailable::SSH diagnostics could not complete; deployment will continue with its normal retries.'
+          fi
+
       - name: Upload release archive
         shell: bash
         env:
