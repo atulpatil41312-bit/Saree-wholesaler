@@ -123,9 +123,84 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  recover-web:
+    name: Recover web runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    continue-on-error: true
+    environment:
+      name: production
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      DEPLOY_SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+      DEPLOY_SSH_KEY_PASSPHRASE: ${{ secrets.DEPLOY_SSH_KEY_PASSPHRASE }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+    steps:
+      - name: Prepare recovery SSH agent
+        id: recovery-ssh
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          umask 077
+
+          key_file="$RUNNER_TEMP/wholemarket-recovery-key"
+          known_hosts_file="$RUNNER_TEMP/wholemarket-recovery-known-hosts"
+          askpass_file="$RUNNER_TEMP/wholemarket-recovery-askpass"
+          printf '%s\n' "$DEPLOY_SSH_PRIVATE_KEY" > "$key_file"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known_hosts_file"
+          chmod 600 "$key_file" "$known_hosts_file"
+          ssh-keygen -F "$DEPLOY_HOST" -f "$known_hosts_file" >/dev/null
+
+          cat > "$askpass_file" <<'EOF'
+          #!/usr/bin/env bash
+          printf '%s' "${DEPLOY_SSH_KEY_PASSPHRASE:-}"
+          EOF
+          chmod 700 "$askpass_file"
+
+          eval "$(ssh-agent -s)"
+          export SSH_ASKPASS="$askpass_file"
+          export SSH_ASKPASS_REQUIRE=force
+          export DISPLAY=:0
+          ssh-add "$key_file" </dev/null
+          {
+            echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK"
+            echo "SSH_AGENT_PID=$SSH_AGENT_PID"
+          } >> "$GITHUB_ENV"
+          echo "known_hosts_file=$known_hosts_file" >> "$GITHUB_OUTPUT"
+
+      - name: Activate swap and restart web tier
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          ssh_options=(
+            -p "$DEPLOY_PORT"
+            -o BatchMode=yes
+            -o IdentitiesOnly=no
+            -o IdentityAgent="$SSH_AUTH_SOCK"
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="${{ steps.recovery-ssh.outputs.known_hosts_file }}"
+            -o ConnectTimeout=20
+            -o ConnectionAttempts=3
+            -o ServerAliveInterval=15
+            -o ServerAliveCountMax=3
+          )
+
+          ssh "${ssh_options[@]}" "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' <<'REMOTE'
+          set -u
+          if sudo -n true 2>/dev/null; then
+              if [[ -f /swapfile ]] && ! swapon --show --noheadings 2>/dev/null | grep -q .; then
+                  sudo -n swapon /swapfile || true
+              fi
+              sudo -n systemctl restart php8.3-fpm || true
+              sudo -n systemctl restart nginx || true
+          fi
+          REMOTE
+
   deploy:
     name: Deploy to DigitalOcean
-    needs: verify-and-package
+    needs: [verify-and-package, recover-web]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
