@@ -56,7 +56,7 @@
                     <input type="search" name="q" value="{{ request('q') }}" placeholder="Search products, colours or codes" aria-label="Search sarees">
                     <button type="submit" aria-label="Search">⌕</button>
                 </form>
-                <div class="me-tools"><a href="#contact">Account</a><a href="#saved">Saved (<b data-favourite-count>0</b>)</a><a href="#collection">Bag</a></div>
+                <div class="me-tools"><a href="#contact">Contact</a><a href="#collection">Saved (<b data-favourite-count>0</b>)</a><a href="#collection">Browse</a></div>
             </div>
             <nav class="me-nav" aria-label="Main navigation">
                 <a href="{{ $shopUrl }}">Home</a><a href="#weaves">Shop by weave</a><a href="#fabrics">Shop by fabric</a><a href="#collection">New arrivals</a><a href="#collection">All sarees</a><a href="#story">Our story</a><a href="#contact">Contact</a>
@@ -72,11 +72,11 @@
 
             <section class="me-intro" id="story"><h2>Where timeless elegance meets contemporary fashion.</h2><p>{{ $shop->description ?: 'Beautiful sarees, thoughtfully sourced from makers and presented with the details your buyers need.' }}</p><a class="me-outline" href="#contact">Read the collection story</a></section>
 
-            @if ($products->isNotEmpty())
-                <section id="collection" class="me-section" aria-labelledby="me-products-heading">
+            <section id="collection" class="me-section" aria-labelledby="me-products-heading">
                     <div class="me-heading-row"><div><p class="me-eyebrow">CURATED CATALOGUE</p><h2 id="me-products-heading">Best sellers</h2></div><p>{{ $products->total() }} curated {{ Str::plural('piece', $products->total()) }} · Wholesale-ready details</p></div>
                     <div class="me-filterbar"><form method="get" action="{{ $collectionUrl }}" role="search"><input type="search" name="q" value="{{ request('q') }}" placeholder="Search collection"><select name="category"><option value="">All categories</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected((string) request('category') === (string) $category->id)>{{ $category->name }}</option>@endforeach</select><select name="fabric"><option value="">All fabrics</option>@foreach ($fabrics as $fabric)<option value="{{ $fabric->id }}" @selected((string) request('fabric') === (string) $fabric->id)>{{ $fabric->name }}</option>@endforeach</select><button type="submit">Filter</button></form><a href="{{ $collectionUrl }}#collection">Clear filters ×</a></div>
-                    <div class="me-products">
+                    @if ($products->isNotEmpty())
+                        <div class="me-products">
                         @foreach ($products as $product)
                             @php
                                 $productImage = $product->images->first() ? Storage::url($product->images->first()->path) : $assetBase.'/'.$fallbackImages[$loop->index % count($fallbackImages)];
@@ -87,10 +87,12 @@
                                 <div class="me-product-info"><div class="me-product-code">{{ $product->code }} · {{ Str::upper($product->category?->name ?: 'SAREE') }}</div><h3>{{ $product->name }}</h3><div class="me-price">{{ $price }}</div><p class="me-meta">{{ $product->colour ?: 'Colour on enquiry' }} · {{ $product->fabric?->name ?: 'Fabric on enquiry' }} · Minimum {{ $product->minimum_order_quantity }} pieces</p>@include('shop.partials.product-actions', ['shop' => $shop, 'product' => $product])</div>
                             </article>
                         @endforeach
-                    </div>
+                        </div>
+                    @else
+                        <div class="me-empty" role="status">No sarees match these filters yet. Try clearing the filters or ask {{ $shop->name }} about the next drop.</div>
+                    @endif
                     @if ($products->hasPages())<nav class="me-pagination" aria-label="Collection pages">@if ($products->previousPageUrl())<a href="{{ $products->previousPageUrl() }}#collection">← Previous</a>@endif<span>Page {{ $products->currentPage() }} of {{ $products->lastPage() }}</span>@if ($products->nextPageUrl())<a href="{{ $products->nextPageUrl() }}#collection">Next →</a>@endif</nav>@endif
-                </section>
-            @endif
+            </section>
 
             @if ($categories->isNotEmpty())
                 <section class="me-section" aria-labelledby="me-faves-heading"><div class="me-heading-row"><div><p class="me-eyebrow">EDITORIAL COLLECTIONS</p><h2 id="me-faves-heading">Top faves</h2></div><p>Find a direction for your next edit.</p></div><div class="me-category-grid">@foreach ($categories->take(3)->values() as $index => $category)@php $categoryUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template, 'category' => $category->id]) : $shopUrl.'?category='.$category->id; @endphp<a class="me-category-card" href="{{ $categoryUrl }}#collection"><img src="{{ $assetBase.'/'.$categoryImages[$index % count($categoryImages)] }}" alt="{{ $category->name }} collection" loading="lazy" width="720" height="820"><span><small>{{ Str::upper($shop->name) }}</small>{{ $category->name }} <b aria-hidden="true">↗</b></span></a>@endforeach</div></section>

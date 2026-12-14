@@ -179,3 +179,351 @@ body.mavuris-edit select { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
     .me-product-photo img, .me-category-card img, .me-weave-card img, .me-essential-card img, .me-button { transition: none; }
 }
+
+/* 2026 refinement pass: stronger hierarchy, touch-friendly actions and a
+ * predictable responsive grid. Kept scoped so the other storefronts remain
+ * visually independent. */
+body.mavuris-edit {
+    --me-paper: #fffafd;
+    --me-panel: rgba(255, 255, 255, .86);
+    --me-shadow: 0 18px 48px rgba(68, 30, 58, .11);
+    --me-shadow-soft: 0 10px 26px rgba(68, 30, 58, .07);
+}
+
+body.mavuris-edit :where(button, a, input, select):focus-visible {
+    outline: 3px solid rgba(141, 49, 94, .34);
+    outline-offset: 3px;
+}
+
+body.mavuris-edit .me-promo {
+    padding: 10px 5%;
+    background: linear-gradient(90deg, #21131f, #5b2140 50%, #21131f);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+body.mavuris-edit .me-contactbar {
+    background: rgba(255, 255, 255, .72);
+}
+
+body.mavuris-edit .me-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 10px 30px rgba(68, 30, 58, .08);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+body.mavuris-edit .me-header-main {
+    gap: 22px;
+}
+
+body.mavuris-edit .me-brand {
+    min-width: 0;
+}
+
+body.mavuris-edit .me-brand > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+body.mavuris-edit .me-search {
+    min-height: 44px;
+    overflow: hidden;
+    border-color: #c9c0c6;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(68, 30, 58, .06);
+}
+
+body.mavuris-edit .me-search input {
+    padding-inline: 16px;
+}
+
+body.mavuris-edit .me-tools {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.mavuris-edit .me-tools a {
+    padding: 8px 11px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+body.mavuris-edit .me-tools a:hover {
+    border-color: var(--me-line);
+    background: var(--me-soft);
+}
+
+body.mavuris-edit .me-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+body.mavuris-edit .me-nav::-webkit-scrollbar {
+    display: none;
+}
+
+body.mavuris-edit .me-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+body.mavuris-edit .me-main {
+    max-width: 1540px;
+}
+
+body.mavuris-edit .me-hero {
+    min-height: clamp(600px, 62vw, 730px);
+    margin: 20px 2.5% 0;
+    border: 1px solid rgba(74, 29, 50, .13);
+    border-radius: 28px;
+    box-shadow: var(--me-shadow);
+    isolation: isolate;
+}
+
+body.mavuris-edit .me-hero-copy {
+    max-width: 680px;
+    padding-inline: 7%;
+}
+
+body.mavuris-edit .me-intro {
+    max-width: 1050px;
+    margin-inline: auto;
+}
+
+body.mavuris-edit .me-section {
+    padding-block: clamp(54px, 7vw, 86px);
+    scroll-margin-top: 160px;
+}
+
+body.mavuris-edit .me-filterbar {
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+    padding: 14px;
+    border: 1px solid var(--me-line);
+    border-radius: 16px;
+    background: var(--me-panel);
+    box-shadow: var(--me-shadow-soft);
+}
+
+body.mavuris-edit .me-filterbar form {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) repeat(2, minmax(150px, .75fr)) auto;
+    flex: 1 1 760px;
+    gap: 9px;
+}
+
+body.mavuris-edit .me-filterbar :is(input, select, button) {
+    width: 100%;
+    min-height: 42px;
+    border-radius: 9px;
+}
+
+body.mavuris-edit .me-filterbar button {
+    background: linear-gradient(135deg, var(--me-accent), var(--me-dark));
+    font-weight: 700;
+}
+
+body.mavuris-edit .me-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+body.mavuris-edit .me-product {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--me-line);
+    border-radius: 16px;
+    background: var(--me-panel);
+    box-shadow: var(--me-shadow-soft);
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+body.mavuris-edit .me-product:hover,
+body.mavuris-edit .me-product:focus-within {
+    border-color: rgba(141, 49, 94, .32);
+    box-shadow: var(--me-shadow);
+    transform: translateY(-5px);
+}
+
+body.mavuris-edit .me-product-photo {
+    aspect-ratio: 3 / 4.1;
+}
+
+body.mavuris-edit .me-product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 17px 16px 16px;
+}
+
+body.mavuris-edit .me-meta {
+    min-height: 36px;
+}
+
+body.mavuris-edit .me-product .wm-product-actions {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+body.mavuris-edit .me-category-grid {
+    gap: 20px;
+}
+
+body.mavuris-edit .me-category-card {
+    border-radius: 18px;
+    box-shadow: var(--me-shadow-soft);
+}
+
+body.mavuris-edit .me-weave-card,
+body.mavuris-edit .me-essential-card,
+body.mavuris-edit .me-fabric-card {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--me-line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--me-shadow-soft);
+}
+
+body.mavuris-edit .me-weave-card img,
+body.mavuris-edit .me-essential-card img,
+body.mavuris-edit .me-fabric-card img {
+    transition: transform .35s ease, filter .35s ease;
+}
+
+body.mavuris-edit .me-weave-card h3,
+body.mavuris-edit .me-essential-card h3,
+body.mavuris-edit .me-fabric-card h3 {
+    padding-inline: 14px;
+}
+
+body.mavuris-edit :is(.me-weave-card, .me-essential-card, .me-fabric-card):is(:hover, :focus-visible) img {
+    filter: saturate(1.1);
+    transform: scale(1.035);
+}
+
+body.mavuris-edit .me-editorial-art {
+    border-radius: 22px;
+    box-shadow: var(--me-shadow);
+}
+
+body.mavuris-edit .me-contact {
+    margin-inline: 2.5%;
+    border: 1px solid var(--me-line);
+    border-radius: 22px;
+    box-shadow: var(--me-shadow-soft);
+}
+
+body.mavuris-edit .me-contact-card {
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(68, 30, 58, .06);
+}
+
+body.mavuris-edit .me-detail-photo {
+    border-radius: 22px;
+    box-shadow: var(--me-shadow);
+}
+
+@media (max-width: 1100px) {
+    body.mavuris-edit .me-products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body.mavuris-edit .me-filterbar form {
+        grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(130px, .75fr)) auto;
+    }
+}
+
+@media (max-width: 680px) {
+    body.mavuris-edit .me-header-main {
+        gap: 13px;
+        padding: 16px 5%;
+    }
+
+    body.mavuris-edit .me-tools {
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    body.mavuris-edit .me-tools a {
+        padding: 7px 8px;
+    }
+
+    body.mavuris-edit .me-search {
+        min-height: 42px;
+    }
+
+    body.mavuris-edit .me-hero {
+        min-height: 650px;
+        margin: 12px 3% 0;
+        border-radius: 20px;
+    }
+
+    body.mavuris-edit .me-hero-copy {
+        max-width: 100%;
+        padding: 65px 7%;
+    }
+
+    body.mavuris-edit .me-section {
+        padding-block: 46px;
+    }
+
+    body.mavuris-edit .me-filterbar {
+        align-items: stretch;
+        padding: 11px;
+    }
+
+    body.mavuris-edit .me-filterbar form {
+        grid-template-columns: 1fr;
+        flex-basis: 100%;
+    }
+
+    body.mavuris-edit .me-filterbar a {
+        align-self: flex-start;
+    }
+
+    body.mavuris-edit .me-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    body.mavuris-edit .me-product-info {
+        padding: 13px 12px 12px;
+    }
+
+    body.mavuris-edit .me-product .wm-product-actions {
+        flex-direction: column;
+    }
+
+    body.mavuris-edit .me-product .wm-product-actions a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    body.mavuris-edit .me-contact {
+        margin-inline: 3%;
+    }
+}
+
+@media (hover: none) {
+    body.mavuris-edit .me-product-actions {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.mavuris-edit :is(.me-product, .me-product-photo img, .me-category-card img, .me-weave-card img, .me-essential-card img, .me-fabric-card img, .me-button, .me-skip) {
+        transition: none !important;
+    }
+}
