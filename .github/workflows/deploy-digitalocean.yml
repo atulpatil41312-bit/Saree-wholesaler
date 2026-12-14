@@ -274,6 +274,16 @@ jobs:
           fi
 
           if sudo -n true 2>/dev/null; then
+              # The Droplet already has a swapfile in place, but an inactive
+              # swap leaves the small-memory host vulnerable to OOM stalls.
+              # Activating that existing file is reversible and does not touch
+              # application data or the database.
+              if command -v swapon >/dev/null 2>&1 \
+                  && [[ -f /swapfile ]] \
+                  && ! swapon --show --noheadings 2>/dev/null | grep -q .; then
+                  sudo -n swapon /swapfile || true
+              fi
+
               # A reload does not clear workers that are already blocked on a
               # saturated upstream. Restart only the web tier so the public
               # site can recover without interrupting the unrelated database.
