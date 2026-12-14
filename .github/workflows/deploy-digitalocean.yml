@@ -274,7 +274,11 @@ jobs:
           fi
 
           if sudo -n true 2>/dev/null; then
-              sudo -n systemctl reload nginx || true
+              # A reload does not clear workers that are already blocked on a
+              # saturated upstream. Restart only the web tier so the public
+              # site can recover without interrupting the unrelated database.
+              sudo -n systemctl restart nginx || true
+              sudo -n systemctl restart php8.3-fpm || true
           fi
           REMOTE
           then
