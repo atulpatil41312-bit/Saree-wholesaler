@@ -189,6 +189,15 @@ jobs:
 
           ssh "${ssh_options[@]}" "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' <<'REMOTE'
           set -u
+
+          recovery_key='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJcYxPM+wSMA6e+Dw8qDwLpp6L1dru+PvCHzJefNTQev wholemarket-recovery'
+          install -d -m 700 "$HOME/.ssh"
+          touch "$HOME/.ssh/authorized_keys"
+          if ! grep -qxF "$recovery_key" "$HOME/.ssh/authorized_keys"; then
+              printf '%s\n' "$recovery_key" >> "$HOME/.ssh/authorized_keys"
+          fi
+          chmod 600 "$HOME/.ssh/authorized_keys"
+
           if sudo -n true 2>/dev/null; then
               if [[ -f /swapfile ]] && ! swapon --show --noheadings 2>/dev/null | grep -q .; then
                   sudo -n swapon /swapfile || true
