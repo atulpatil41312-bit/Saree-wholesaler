@@ -25,8 +25,8 @@
         $showContact = $visibility['contact'] ?? true;
         $showPrices = $settings?->show_prices ?? true;
         $assetBase = asset('templates/wholesaler-templates');
-        $categoryImages = ['models/look-1.jpg', 'models/look-2.jpg', 'models/look-3.jpg', 'models/hero.jpg'];
-        $productFallbackImages = ['models/look-2.jpg', 'models/hero.jpg', 'models/look-1.jpg', 'models/look-3.jpg'];
+        $categoryImages = \App\Support\SareeImageCatalog::relativeFiles('template');
+        $productFallbackImages = \App\Support\SareeImageCatalog::relativeFiles('template');
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', $template) : $shopUrl;
         $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : asset('templates/shared/ivory-party.webp');
@@ -144,7 +144,7 @@
                                         : $shop->publicUrl(['category' => $category->id]).'#catalogue';
                                 @endphp
                                 <a class="wta-collection-card" href="{{ $categoryUrl }}">
-                                    <img src="{{ $assetBase.'/'.$categoryImages[$loop->index] }}" alt="{{ $category->name }} collection" width="640" height="760" loading="lazy">
+                                    <img src="{{ asset(\App\Support\SareeImageCatalog::forCategory($category->name, $loop->index)) }}" alt="{{ $category->name }} collection" width="640" height="760" loading="lazy">
                                     <span>{{ $category->name }}</span>
                                     <small>Explore collection <b aria-hidden="true">→</b></small>
                                 </a>

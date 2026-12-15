@@ -11,10 +11,10 @@
         $assetBase = asset('storefront');
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
-        $fallbackImages = ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
+        $fallbackImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
         $hasBanner = $shop->banner_path && (Storage::exists($shop->banner_path) || Storage::disk('public')->exists($shop->banner_path));
         $hasLogo = $shop->logo_path && (Storage::exists($shop->logo_path) || Storage::disk('public')->exists($shop->logo_path));
-        $heroImage = $hasBanner ? Storage::url($shop->banner_path) : $assetBase.'/saree.jpg';
+        $heroImage = $hasBanner ? Storage::url($shop->banner_path) : $assetBase.'/'.$fallbackImages[0];
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $whatsappUrl = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1
@@ -98,7 +98,7 @@
                         @foreach ($categories->take(4)->values() as $index => $category)
                             @php
                                 $categoryProduct = $products->getCollection()->firstWhere('category_id', $category->id);
-                                $categoryImage = $categoryProduct?->images?->first() ? Storage::url($categoryProduct->images->first()->path) : $assetBase.'/'.$fallbackImages[$index % count($fallbackImages)];
+                                $categoryImage = $categoryProduct?->images?->first() ? Storage::url($categoryProduct->images->first()->path) : asset(\App\Support\SareeImageCatalog::forCategory($category->name, $index));
                                 $categoryUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template, 'category' => $category->id]) : $shopUrl.'?category='.$category->id;
                             @endphp
                             <a class="va-category" href="{{ $categoryUrl }}#va-catalogue">
@@ -131,7 +131,7 @@
 
             <section class="va-atelier" id="va-atelier"><div class="va-atelier-copy"><p class="va-eyebrow">Made-to-measure couture</p><h2>The blouse atelier studio</h2><p>A saree is only as magnificent as its finishing. Ask {{ $shop->name }} about blouse coordination, fall and pico, styling notes or a private curation for your store.</p><div class="va-atelier-steps"><span><b>01</b>Choose the drape</span><span><b>02</b>Refine the finish</span><span><b>03</b>Confirm the collection</span></div>@if ($whatsappUrl)<a class="va-button" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">Book an atelier conversation ↗</a>@endif</div><div class="va-atelier-card"><p class="va-eyebrow">The atelier promise</p><h3>Tailored to your next edit.</h3><p>Share quantities, colours and occasion notes. The seller can guide you to the right weave and availability.</p><ul><li>Direct WhatsApp conversation</li><li>Wholesale-ready product facts</li><li>Collection guidance from the seller</li></ul></div></section>
 
-            <section class="va-concierge"><div class="va-concierge-image"><img src="{{ $assetBase.'/saree2.jpg' }}" alt="{{ $shop->name }} bridal collection" loading="lazy" width="1200" height="1000"></div><div class="va-concierge-copy"><p class="va-eyebrow">Private trousseau concierge</p><h2>A private viewing for your next celebration.</h2><p>For buyers seeking an unforgettable edit, connect directly with {{ $shop->name }} and shape a considered selection around your occasion, budget and delivery needs.</p><div class="va-checks"><span>✓ Curated collection guidance</span><span>✓ Clear availability and minimums</span><span>✓ Direct seller follow-up</span></div>@if ($whatsappUrl)<a class="va-button va-button-light" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">Inquire privately ↗</a>@endif</div></section>
+            <section class="va-concierge"><div class="va-concierge-image"><img src="{{ asset(\App\Support\SareeImageCatalog::forCategory('bridal', 1)) }}" alt="{{ $shop->name }} bridal collection" loading="lazy" width="1200" height="1000"></div><div class="va-concierge-copy"><p class="va-eyebrow">Private trousseau concierge</p><h2>A private viewing for your next celebration.</h2><p>For buyers seeking an unforgettable edit, connect directly with {{ $shop->name }} and shape a considered selection around your occasion, budget and delivery needs.</p><div class="va-checks"><span>✓ Curated collection guidance</span><span>✓ Clear availability and minimums</span><span>✓ Direct seller follow-up</span></div>@if ($whatsappUrl)<a class="va-button va-button-light" href="{{ $whatsappUrl }}" target="_blank" rel="noopener">Inquire privately ↗</a>@endif</div></section>
 
             <section class="va-proof"><p class="va-eyebrow">The WholeMarket standard</p><h2>Quiet luxury, practical sourcing.</h2><p>{{ $shop->description ?: 'A considered storefront for browsing the collection, comparing product details and starting a direct conversation.' }}</p><div class="va-proof-grid"><span><b>01</b><strong>Live product data</strong><small>Names, images, prices and availability come from this shop.</small></span><span><b>02</b><strong>Seller connection</strong><small>Contact links appear only when configured.</small></span><span><b>03</b><strong>Protected catalogue</strong><small>Subscription and storefront rules remain enforced.</small></span></div></section>
 

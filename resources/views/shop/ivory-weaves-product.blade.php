@@ -28,7 +28,7 @@
     @php
         $assetBase = asset('templates/ivory-weaves');
         $shopUrl = $shop->publicUrl();
-        $fallbackImage = $assetBase.'/hero.png';
+        $fallbackImage = asset(\App\Support\SareeImageCatalog::forCategory($product->category?->name, (int) $product->id));
         $productImages = $product->images->map(fn ($image): string => Storage::url($image->path))->values();
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);

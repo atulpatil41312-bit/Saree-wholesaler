@@ -10,8 +10,8 @@
     @php
         $assetBase = asset('templates/retailer-pack');
         $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : asset('templates/shared/ivory-party.webp');
-        $categoryImages = ['models/look-1.jpg', 'models/look-2.jpg', 'models/look-3.jpg', 'models/hero.jpg'];
-        $productFallbackImages = ['models/look-3.jpg', 'models/hero.jpg', 'models/look-1.jpg', 'models/look-2.jpg'];
+        $categoryImages = \App\Support\SareeImageCatalog::relativeFiles('template');
+        $productFallbackImages = \App\Support\SareeImageCatalog::relativeFiles('template');
         $whatsappNumber = preg_replace('/\D/', '', $shop->whatsapp ?? '');
         $hasWhatsapp = strlen($whatsappNumber) >= 8 && strlen($whatsappNumber) <= 15;
         $shopUrl = $shop->publicUrl();
@@ -74,7 +74,7 @@
                                     : $shopUrl.'?category='.$category->id;
                             @endphp
                             <a class="category" href="{{ $categoryUrl }}#collection">
-                                <img src="{{ $assetBase.'/'.($categoryImages[$index] ?? 'models/look-1.jpg') }}" alt="{{ $category->name }} collection" loading="lazy" width="720" height="500">
+                                <img src="{{ asset(\App\Support\SareeImageCatalog::forCategory($category->name, $index)) }}" alt="{{ $category->name }} collection" loading="lazy" width="720" height="500">
                                 <span>{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }} / {{ $category->name }} →</span>
                             </a>
                         @endforeach

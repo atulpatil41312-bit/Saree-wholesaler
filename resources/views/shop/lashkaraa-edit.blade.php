@@ -11,9 +11,9 @@
         $assetBase = asset('storefront');
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
-        $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : asset('storefront/saree.jpg');
-        $categoryImages = ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
-        $productFallbackImages = ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
+        $categoryImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
+        $productFallbackImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
+        $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/'.$categoryImages[0];
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $whatsappUrl = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1
@@ -99,7 +99,7 @@
                                     : $shopUrl.'?category='.$category->id;
                             @endphp
                             <a class="le-category-card" href="{{ $categoryUrl }}#collection">
-                                <img src="{{ $assetBase.'/'.$categoryImages[$index % count($categoryImages)] }}" alt="{{ $category->name }} collection" loading="lazy" width="720" height="820">
+                                <img src="{{ asset(\App\Support\SareeImageCatalog::forCategory($category->name, $index)) }}" alt="{{ $category->name }} collection" loading="lazy" width="720" height="820">
                                 <span><small>{{ Str::upper($shop->name) }}</small>{{ $category->name }} <b aria-hidden="true">↗</b></span>
                             </a>
                         @endforeach
@@ -150,7 +150,7 @@
             </section>
 
             <section id="story" class="le-story" aria-labelledby="le-story-heading">
-                <img src="{{ $assetBase }}/saree2.jpg" alt="{{ $shop->name }} editorial story" loading="lazy" width="1200" height="900">
+                <img src="{{ asset(\App\Support\SareeImageCatalog::forCategory('silk', 1)) }}" alt="{{ $shop->name }} editorial story" loading="lazy" width="1200" height="900">
                 <div class="le-story-copy"><p class="le-eyebrow">THE EDITORIAL STORY</p><h2 id="le-story-heading">Details that make the occasion.</h2><p>{{ $shop->description ?: 'A thoughtfully edited collection for the moments you want to remember. Browse by mood, compare details and connect directly with the seller.' }}</p><a class="le-primary" href="#contact">Connect with the seller ↗</a></div>
             </section>
 

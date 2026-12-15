@@ -14,8 +14,8 @@
         $assetBase = asset('storefront');
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
-        $fallbackImages = ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
-        $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/saree.jpg';
+        $fallbackImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
+        $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/'.$fallbackImages[0];
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $whatsappUrl = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1
@@ -30,7 +30,7 @@
 
             return $product?->images?->first()
                 ? Storage::url($product->images->first()->path)
-                : $assetBase.'/'.$fallbackImages[$index % count($fallbackImages)];
+                : asset(\App\Support\SareeImageCatalog::forCategory($category->name, $index));
         };
     @endphp
 

@@ -20,12 +20,8 @@
         $shopEmail = filter_var($shop->email, FILTER_VALIDATE_EMAIL) ? $shop->email : null;
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', $template) : $shopUrl;
         $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : asset('templates/shared/ivory-party.webp');
-        $categoryImages = ['saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
-        $productFallbackImages = match ($template) {
-            'rose-atelier' => ['saree2.jpg', 'saree0.jpg', 'saree1.jpg', 'saree.jpg'],
-            'indigo-edit' => ['saree1.jpg', 'saree0.jpg', 'saree2.jpg', 'saree.jpg'],
-            default => ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'],
-        };
+        $categoryImages = \App\Support\SareeImageCatalog::relativeFiles('template');
+        $productFallbackImages = \App\Support\SareeImageCatalog::relativeFiles('template');
     @endphp
 
     @if (! empty($previewingTemplate))
@@ -73,7 +69,7 @@
                     <div class="stp-photo-caption"><span>{{ Str::upper($templateDetails['badge']) }}</span><b>Details that make a difference.</b></div>
                 </div>
                 @if ($template === 'rose-atelier')
-                    <div class="stp-hero-mini"><img src="{{ $assetBase }}/saree0.jpg" alt="{{ $shop->name }} edit"><span>A brighter kind of beautiful.</span></div>
+                    <div class="stp-hero-mini"><img src="{{ asset(\App\Support\SareeImageCatalog::forCategory('pastel')) }}" alt="{{ $shop->name }} edit"><span>A brighter kind of beautiful.</span></div>
                 @endif
             </section>
 
@@ -90,7 +86,7 @@
                                     : $shop->publicUrl(['category' => $category->id]);
                             @endphp
                             <a class="stp-edit-card" href="{{ $categoryUrl }}#collection">
-                                <img src="{{ $assetBase }}/{{ $categoryImages[$index] }}" alt="{{ $category->name }} saree collection">
+                                <img src="{{ asset(\App\Support\SareeImageCatalog::forCategory($category->name, $index)) }}" alt="{{ $category->name }} saree collection">
                                 <span><small>{{ Str::upper($shop->name) }}</small><b>{{ $category->name }}</b><i>↗</i></span>
                             </a>
                         @endforeach

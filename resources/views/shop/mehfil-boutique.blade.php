@@ -14,9 +14,9 @@
         $assetBase = asset('storefront');
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
-        $fallbackImages = ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
+        $fallbackImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
         $showPrices = $shop->settings?->show_prices ?? true;
-        $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/saree.jpg';
+        $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/'.$fallbackImages[0];
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $whatsappUrl = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1
             ? 'https://wa.me/'.$whatsappNumber.'?text='.urlencode('Hello, I would like to enquire about '.$shop->name.'. Shop link: '.$shopUrl)
@@ -65,7 +65,7 @@
         @if ($categories->isNotEmpty())
             <section class="mf-section" id="collections" aria-labelledby="collections-heading"><div class="mf-heading"><div><p class="mf-eyebrow">Master loom archives · 2025 release</p><h2 id="collections-heading">Master loom collections</h2></div><p>Explore the categories already curated by {{ $shop->name }}, with live products and availability behind every chapter.</p></div><div class="mf-category-grid">
                 @foreach ($categories->take(4)->values() as $index => $category)
-                    @php $categoryProduct = $products->getCollection()->firstWhere('category_id', $category->id); $categoryImage = $categoryProduct?->images?->first() ? Storage::url($categoryProduct->images->first()->path) : $assetBase.'/'.$fallbackImages[$index % count($fallbackImages)]; @endphp
+                    @php $categoryProduct = $products->getCollection()->firstWhere('category_id', $category->id); $categoryImage = $categoryProduct?->images?->first() ? Storage::url($categoryProduct->images->first()->path) : asset(\App\Support\SareeImageCatalog::forCategory($category->name, $index)); @endphp
                     <a class="mf-category-card" href="{{ $collectionUrl.'?category='.$category->id }}#catalogue"><img src="{{ $categoryImage }}" alt="{{ $category->name }} collection" loading="lazy" width="720" height="900"><span class="mf-category-copy"><small>{{ Str::upper($shop->market_category ?: 'SAREE COLLECTION') }}</small><strong>{{ $category->name }} ↗</strong></span></a>
                 @endforeach
             </div></section>

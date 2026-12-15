@@ -16,8 +16,7 @@
         $assetBase = asset('templates/wholesaler-templates');
         $shopUrl = $shop->publicUrl();
         $productUrl = $shop->productUrl($product);
-        $productFallbackImages = ['models/hero.jpg', 'models/look-1.jpg', 'models/look-2.jpg', 'models/look-3.jpg'];
-        $fallbackImage = asset($assetBase.'/'.$productFallbackImages[((int) $product->id - 1) % count($productFallbackImages)]);
+        $fallbackImage = asset(\App\Support\SareeImageCatalog::forCategory($product->category?->name, (int) $product->id));
         $productImage = $product->images->first() ? Storage::url($product->images->first()->path) : $fallbackImage;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $hasWhatsapp = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1;

@@ -1,18 +1,19 @@
 @php
     $galleryFallbackImages = is_array($productFallbackImages ?? null) && count($productFallbackImages) > 0
         ? array_values($productFallbackImages)
-        : ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
+        : \App\Support\SareeImageCatalog::rootFiles();
     $galleryProducts = isset($products) && method_exists($products, 'getCollection')
         ? $products->getCollection()->take(4)
         : collect($products ?? [])->take(4);
     $galleryItems = [];
 
     foreach ($galleryProducts as $galleryIndex => $galleryProduct) {
+        $galleryFallback = $galleryFallbackImages[$galleryIndex % count($galleryFallbackImages)];
         $galleryImage = $galleryProduct->images->first()
             ? Storage::url($galleryProduct->images->first()->path)
-            : (isset($assetBase) && $assetBase
-                ? $assetBase.'/'.$galleryFallbackImages[$galleryIndex % count($galleryFallbackImages)]
-                : asset($galleryFallbackImages[$galleryIndex % count($galleryFallbackImages)]));
+            : (str_starts_with($galleryFallback, 'templates/saree-collection/')
+                ? asset($galleryFallback)
+                : (isset($assetBase) && $assetBase ? $assetBase.'/'.$galleryFallback : asset($galleryFallback)));
 
         $galleryItems[] = [
             'image' => $galleryImage,

@@ -12,8 +12,8 @@
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
         $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/hero.png';
-        $categoryImages = ['hero.png', 'products.png', 'hero.png', 'products.png'];
-        $productFallbackImages = ['products.png', 'hero.png', 'products.png', 'hero.png'];
+        $categoryImages = \App\Support\SareeImageCatalog::relativeFiles('template');
+        $productFallbackImages = \App\Support\SareeImageCatalog::relativeFiles('template');
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $whatsappUrl = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1
@@ -82,7 +82,7 @@
                                     : $shopUrl.'?category='.$category->id;
                             @endphp
                             <a class="iw-category-card" href="{{ $categoryUrl }}#collection">
-                                <img src="{{ $assetBase.'/'.$categoryImages[$index % count($categoryImages)] }}" alt="{{ $category->name }} saree collection" loading="lazy" width="720" height="960">
+                                <img src="{{ asset(\App\Support\SareeImageCatalog::forCategory($category->name, $index)) }}" alt="{{ $category->name }} saree collection" loading="lazy" width="720" height="960">
                                 <span><small>{{ Str::upper($shop->name) }}</small>{{ $category->name }} <b aria-hidden="true">↗</b></span>
                             </a>
                         @endforeach

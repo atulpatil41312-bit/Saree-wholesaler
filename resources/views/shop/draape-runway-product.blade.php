@@ -13,9 +13,8 @@
     @php
         $assetBase = asset('storefront');
         $shopUrl = $shop->publicUrl();
-        $fallbackImages = ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
         $productImages = $product->images->map(fn ($image): string => Storage::url($image->path))->values();
-        $primaryImage = $productImages->first() ?: $assetBase.'/'.$fallbackImages[((int) $product->id - 1) % count($fallbackImages)];
+        $primaryImage = $productImages->first() ?: asset(\App\Support\SareeImageCatalog::forCategory($product->category?->name, (int) $product->id));
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $whatsappUrl = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1

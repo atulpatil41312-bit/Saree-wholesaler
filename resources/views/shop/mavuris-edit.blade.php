@@ -11,8 +11,8 @@
         $assetBase = asset('storefront');
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
-        $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : asset('templates/shared/ivory-party.webp');
-        $fallbackImages = ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
+        $fallbackImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
+        $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/'.$fallbackImages[0];
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $whatsappUrl = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1
@@ -23,7 +23,7 @@
         $shopEmail = filter_var($shop->email, FILTER_VALIDATE_EMAIL) ? $shop->email : null;
         $instagramUrl = filter_var($shop->instagram_url, FILTER_VALIDATE_URL) && in_array(parse_url($shop->instagram_url, PHP_URL_SCHEME), ['http', 'https'], true) ? $shop->instagram_url : null;
         $facebookUrl = filter_var($shop->facebook_url, FILTER_VALIDATE_URL) && in_array(parse_url($shop->facebook_url, PHP_URL_SCHEME), ['http', 'https'], true) ? $shop->facebook_url : null;
-        $categoryImages = ['saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
+        $categoryImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
     @endphp
 
     <div class="me-shell">
@@ -95,14 +95,14 @@
             </section>
 
             @if ($categories->isNotEmpty())
-                <section class="me-section" aria-labelledby="me-faves-heading"><div class="me-heading-row"><div><p class="me-eyebrow">EDITORIAL COLLECTIONS</p><h2 id="me-faves-heading">Top faves</h2></div><p>Find a direction for your next edit.</p></div><div class="me-category-grid">@foreach ($categories->take(3)->values() as $index => $category)@php $categoryUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template, 'category' => $category->id]) : $shopUrl.'?category='.$category->id; @endphp<a class="me-category-card" href="{{ $categoryUrl }}#collection"><img src="{{ $assetBase.'/'.$categoryImages[$index % count($categoryImages)] }}" alt="{{ $category->name }} collection" loading="lazy" width="720" height="820"><span><small>{{ Str::upper($shop->name) }}</small>{{ $category->name }} <b aria-hidden="true">↗</b></span></a>@endforeach</div></section>
+                <section class="me-section" aria-labelledby="me-faves-heading"><div class="me-heading-row"><div><p class="me-eyebrow">EDITORIAL COLLECTIONS</p><h2 id="me-faves-heading">Top faves</h2></div><p>Find a direction for your next edit.</p></div><div class="me-category-grid">@foreach ($categories->take(3)->values() as $index => $category)@php $categoryUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template, 'category' => $category->id]) : $shopUrl.'?category='.$category->id; @endphp<a class="me-category-card" href="{{ $categoryUrl }}#collection"><img src="{{ asset(\App\Support\SareeImageCatalog::forCategory($category->name, $index)) }}" alt="{{ $category->name }} collection" loading="lazy" width="720" height="820"><span><small>{{ Str::upper($shop->name) }}</small>{{ $category->name }} <b aria-hidden="true">↗</b></span></a>@endforeach</div></section>
             @endif
 
             @if ($categories->isNotEmpty())
                 <section id="weaves" class="me-section"><div class="me-heading-row"><div><p class="me-eyebrow">SHOP THE EDIT</p><h2>Shop by weave</h2></div><p>Explore the textures your customers love.</p></div><div class="me-weave-grid">@foreach ($categories->take(8)->values() as $index => $category)@php $categoryUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template, 'category' => $category->id]) : $shopUrl.'?category='.$category->id; @endphp<a class="me-weave-card" href="{{ $categoryUrl }}#collection"><img src="{{ $assetBase.'/'.$fallbackImages[$index % count($fallbackImages)] }}" alt="{{ $category->name }} sarees" loading="lazy" width="720" height="820"><h3>{{ $category->name }}</h3></a>@endforeach</div></section>
             @endif
 
-            <section class="me-editorial"><div class="me-editorial-copy"><p class="me-eyebrow">THE WHOLEMARKET EDIT</p><h2>Drapes beyond the ordinary.</h2><p>From first look to final enquiry, give every saree the space it deserves. Compare details, save favourites and connect directly with {{ $shop->name }}.</p><a class="me-button" href="#collection">Discover the edit <span aria-hidden="true">↗</span></a></div><div class="me-editorial-art"><img src="{{ $assetBase.'/saree2.jpg' }}" alt="{{ $shop->name }} editorial saree" loading="lazy" width="1200" height="1100"><span>For your next best collection.</span></div></section>
+            <section class="me-editorial"><div class="me-editorial-copy"><p class="me-eyebrow">THE WHOLEMARKET EDIT</p><h2>Drapes beyond the ordinary.</h2><p>From first look to final enquiry, give every saree the space it deserves. Compare details, save favourites and connect directly with {{ $shop->name }}.</p><a class="me-button" href="#collection">Discover the edit <span aria-hidden="true">↗</span></a></div><div class="me-editorial-art"><img src="{{ asset(\App\Support\SareeImageCatalog::forCategory('festive', 1)) }}" alt="{{ $shop->name }} editorial saree" loading="lazy" width="1200" height="1100"><span>For your next best collection.</span></div></section>
 
             @if ($categories->isNotEmpty())
                 <section class="me-section"><div class="me-heading-row"><div><p class="me-eyebrow">ESSENTIALS</p><h2>Essential sarees for your wardrobe</h2></div><p>Everyday colour, celebration and craft.</p></div><div class="me-essential-grid">@foreach ($categories->take(3)->values() as $index => $category)@php $categoryUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template, 'category' => $category->id]) : $shopUrl.'?category='.$category->id; @endphp<a class="me-essential-card" href="{{ $categoryUrl }}#collection"><img src="{{ $assetBase.'/'.$fallbackImages[($index + 1) % count($fallbackImages)] }}" alt="{{ $category->name }} edit" loading="lazy" width="720" height="820"><h3>{{ $category->name }}</h3></a>@endforeach</div></section>
