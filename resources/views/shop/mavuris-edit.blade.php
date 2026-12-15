@@ -3,7 +3,7 @@
 @section('body_class', 'mavuris-edit')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('templates/mavuris-edit/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('templates/mavuris-edit/style.css') }}?v={{ sha1_file(public_path('templates/mavuris-edit/style.css')) }}">
 @endpush
 
 @section('content')
