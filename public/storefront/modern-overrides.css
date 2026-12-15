@@ -462,3 +462,32 @@ body.wm-storefront-page.ziva-bridal-storefront .ziva-header,
 body.wm-storefront-page.ziva-bridal-storefront .ziva-footer {
     background: #000 !important;
 }
+
+/* Keep card-level semantic headers isolated from the legacy classic shell.
+ * The shared storefront stylesheet intentionally styles a top-level `header`,
+ * but Botanica and ZIVA also use semantic headers inside their cards. Without
+ * this reset those cards inherit the shell's 105px minimum height, wide
+ * padding, and paper background, which makes the collection grids look loose
+ * and inconsistent with the supplied designs. */
+body.wm-storefront-page .botanica-capsule > header,
+body.wm-storefront-page .ziva-party-card > header {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+}
+
+body.wm-storefront-page .botanica-capsule > header {
+    display: block;
+    padding: .9rem .35rem .2rem;
+}
+
+body.wm-storefront-page .ziva-party-card > header {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: .35rem;
+    padding: .85rem 0 0;
+}
