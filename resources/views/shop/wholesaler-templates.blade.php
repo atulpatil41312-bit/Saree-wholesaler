@@ -98,6 +98,7 @@
                 </nav>
             </details>
         </header>
+        @include('shop.partials.saree-category-nav')
 
         <main>
             <section class="wta-hero" aria-labelledby="wta-hero-title">

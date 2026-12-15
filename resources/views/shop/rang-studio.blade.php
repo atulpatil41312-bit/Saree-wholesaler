@@ -42,6 +42,7 @@
             <form class="rs-search" method="get" action="{{ $collectionUrl }}" role="search"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ request('q') }}" placeholder="Search weaves, colours, codes" aria-label="Search catalogue"><button type="submit">Search</button></form>
         </div>
     </header>
+    @include('shop.partials.saree-category-nav')
 
     <main>
         <section class="rs-hero" aria-label="{{ $shop->name }} collection">

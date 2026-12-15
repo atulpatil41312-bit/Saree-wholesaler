@@ -37,6 +37,7 @@
         </nav>
         <div class="ve-tools"><span aria-live="polite"><b data-favourite-count>0</b> saved</span></div>
     </header>
+    @include('shop.partials.saree-category-nav')
 
     <main class="ve-main">
         <section class="ve-hero">

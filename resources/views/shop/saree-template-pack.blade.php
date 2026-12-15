@@ -55,6 +55,7 @@
             </nav>
             <span class="stp-saved" aria-live="polite">♡ <b data-favourite-count>0</b> saved</span>
         </header>
+        @include('shop.partials.saree-category-nav')
 
         <main class="stp-main">
             <section class="stp-hero" aria-label="{{ $shop->name }} collection">

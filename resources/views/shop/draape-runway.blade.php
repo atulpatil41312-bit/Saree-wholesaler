@@ -103,9 +103,10 @@
                 <a class="whitespace-nowrap hover:text-coral" href="#atelier">Blouse studio</a>
                 <a class="whitespace-nowrap hover:text-coral" href="#contact">Editorial edit</a>
             </nav>
+            @include('shop.partials.saree-category-nav')
         </header>
 
-        <main class="pt-[146px] sm:pt-[126px]">
+        <main class="pt-[188px] sm:pt-[168px]">
             <section class="bg-blush px-4 py-5 sm:px-8 lg:px-12">
                 <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[.14em] text-plum">
                     <span>Runway capsule 04</span>

@@ -50,6 +50,7 @@
             @endforeach
             <a href="#fabrics">Shop by fabric</a><a href="#story">About atelier</a><a href="#contact">Contact &amp; showroom</a>
         </nav>
+        @include('shop.partials.saree-category-nav')
     </div>
 
     <main class="mf-main">

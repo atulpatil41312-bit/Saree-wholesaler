@@ -60,6 +60,7 @@
                 <a href="{{ route('market.index') }}">Market</a>
             </nav>
         </header>
+        @include('shop.partials.saree-category-nav')
 
         <main>
             <section class="le-hero" aria-label="{{ $shop->name }} collection">

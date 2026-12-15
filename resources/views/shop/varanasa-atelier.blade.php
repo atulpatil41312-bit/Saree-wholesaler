@@ -64,6 +64,7 @@
                 </div>
             </div>
         </header>
+        @include('shop.partials.saree-category-nav')
 
         <main>
             <section class="va-hero" id="collections">

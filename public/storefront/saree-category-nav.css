@@ -1,0 +1,56 @@
+/* Shared category navigation for every saree storefront template. */
+.wm-saree-category-nav {
+    align-items: center;
+    background: #090909;
+    border: 0;
+    display: flex;
+    gap: clamp(0.35rem, 2.2vw, 2rem);
+    justify-content: center;
+    margin: 0;
+    max-width: none;
+    min-height: 46px;
+    overflow-x: auto;
+    padding: 0.35rem clamp(0.75rem, 4vw, 3.5rem);
+    scrollbar-width: none;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.wm-saree-category-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.wm-saree-category-nav a {
+    color: #fff !important;
+    flex: 0 0 auto;
+    font: 700 0.68rem/1.2 Arial, Helvetica, sans-serif !important;
+    letter-spacing: 0.08em;
+    padding: 0.55rem 0.7rem;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.wm-saree-category-nav a:hover,
+.wm-saree-category-nav a:focus-visible {
+    background: #fff;
+    border-radius: 999px;
+    color: #090909 !important;
+    outline: 0;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 720px) {
+    .wm-saree-category-nav {
+        gap: 0.1rem;
+        justify-content: flex-start;
+        min-height: 42px;
+        padding-inline: 0.65rem;
+    }
+
+    .wm-saree-category-nav a {
+        font-size: 0.59rem !important;
+        letter-spacing: 0.06em;
+        padding: 0.5rem 0.55rem;
+    }
+}
