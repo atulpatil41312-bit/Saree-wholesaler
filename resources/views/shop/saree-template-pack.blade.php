@@ -77,7 +77,7 @@
                 @endif
             </section>
 
-            @include('shop.partials.expanding-gallery', ['shop' => $shop, 'products' => $products, 'assetBase' => $assetBase, 'productFallbackImages' => $productFallbackImages])
+            @include('shop.partials.expanding-gallery', ['shop' => $shop, 'products' => $products, 'assetBase' => $assetBase, 'productFallbackImages' => $productFallbackImages, 'galleryFallbackImages' => \App\Support\SareeImageCatalog::rootFiles()])
 
             @if ($categories->isNotEmpty())
                 <section id="edits" class="stp-edits">

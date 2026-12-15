@@ -61,7 +61,7 @@
                 <img src="{{ $heroImage }}" alt="{{ $shop->name }} collection" width="720" height="900">
             </section>
 
-            @include('shop.partials.expanding-gallery', ['shop' => $shop, 'products' => $products, 'assetBase' => $assetBase, 'productFallbackImages' => $productFallbackImages])
+            @include('shop.partials.expanding-gallery', ['shop' => $shop, 'products' => $products, 'assetBase' => $assetBase, 'productFallbackImages' => $productFallbackImages, 'galleryFallbackImages' => \App\Support\SareeImageCatalog::rootFiles()])
 
             @if ($categories->isNotEmpty())
                 <section id="categories" class="wrap" aria-labelledby="category-heading">

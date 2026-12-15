@@ -123,7 +123,7 @@
                 </div>
             </section>
 
-            @include('shop.partials.expanding-gallery', ['shop' => $shop, 'products' => $products, 'assetBase' => $assetBase, 'productFallbackImages' => $productFallbackImages])
+            @include('shop.partials.expanding-gallery', ['shop' => $shop, 'products' => $products, 'assetBase' => $assetBase, 'productFallbackImages' => $productFallbackImages, 'galleryFallbackImages' => \App\Support\SareeImageCatalog::rootFiles()])
 
             @foreach ($sectionOrder as $section)
                 @if ($section === 'featured' && $showFeatured)

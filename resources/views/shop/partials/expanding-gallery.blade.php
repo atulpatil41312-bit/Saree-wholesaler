@@ -1,6 +1,6 @@
 @php
-    $galleryFallbackImages = is_array($productFallbackImages ?? null) && count($productFallbackImages) > 0
-        ? array_values($productFallbackImages)
+    $galleryFallbackImages = is_array($galleryFallbackImages ?? null) && count($galleryFallbackImages) > 0
+        ? array_values($galleryFallbackImages)
         : \App\Support\SareeImageCatalog::rootFiles();
     $galleryProducts = isset($products) && method_exists($products, 'getCollection')
         ? $products->getCollection()->take(4)

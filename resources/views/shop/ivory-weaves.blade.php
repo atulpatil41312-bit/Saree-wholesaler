@@ -69,7 +69,7 @@
 
             <div class="iw-ribbon"><span>Thoughtful sourcing</span><span>Distinctive colours</span><span>Wholesale-ready details</span><span>Direct seller connection</span></div>
 
-            @include('shop.partials.expanding-gallery', ['shop' => $shop, 'products' => $products, 'assetBase' => $assetBase, 'productFallbackImages' => $productFallbackImages])
+            @include('shop.partials.expanding-gallery', ['shop' => $shop, 'products' => $products, 'assetBase' => $assetBase, 'productFallbackImages' => $productFallbackImages, 'galleryFallbackImages' => \App\Support\SareeImageCatalog::rootFiles()])
 
             @if ($categories->isNotEmpty())
                 <section id="categories" class="iw-wrap" aria-labelledby="iw-categories-heading">
