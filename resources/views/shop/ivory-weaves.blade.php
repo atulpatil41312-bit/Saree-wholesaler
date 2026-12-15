@@ -13,7 +13,7 @@
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
         $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/hero.png';
         $categoryImages = \App\Support\SareeImageCatalog::relativeFiles('template');
-        $productFallbackImages = \App\Support\SareeImageCatalog::relativeFiles('template');
+        $productFallbackImages = ['products.png', 'hero.png', 'products.png', 'hero.png'];
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
         $whatsappUrl = preg_match('/^\d{8,15}$/', $whatsappNumber) === 1

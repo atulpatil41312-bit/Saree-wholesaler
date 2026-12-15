@@ -12,7 +12,7 @@
         $shopUrl = $shop->publicUrl();
         $collectionUrl = ! empty($previewingTemplate) ? route('seller.design.preview', ['template' => $template]) : $shopUrl;
         $categoryImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
-        $productFallbackImages = \App\Support\SareeImageCatalog::relativeFiles('storefront');
+        $productFallbackImages = ['saree.jpg', 'saree0.jpg', 'saree1.jpg', 'saree2.jpg'];
         $heroImage = $shop->banner_path ? Storage::url($shop->banner_path) : $assetBase.'/'.$categoryImages[0];
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);

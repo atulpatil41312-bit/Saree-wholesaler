@@ -10,7 +10,7 @@
     @php
         $shopUrl = $shop->publicUrl();
         $assetBase = asset('storefront');
-        $fallbackImage = asset(\App\Support\SareeImageCatalog::forCategory($product->category?->name, (int) $product->id));
+        $fallbackImage = asset($assetBase.'/saree.jpg');
         $productImages = $product->images->map(fn ($image): string => Storage::url($image->path))->values();
         $showPrices = $shop->settings?->show_prices ?? true;
         $whatsappNumber = preg_replace('/\D/', '', (string) $shop->whatsapp);
