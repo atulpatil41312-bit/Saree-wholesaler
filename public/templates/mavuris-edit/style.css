@@ -245,7 +245,7 @@ body.mavuris-edit .me-search input {
 }
 
 body.mavuris-edit .me-tools {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
 }
 
@@ -272,7 +272,13 @@ body.mavuris-edit .me-nav::-webkit-scrollbar {
 
 body.mavuris-edit .me-nav a {
     flex: 0 0 auto;
+    color: #fff;
     white-space: nowrap;
+}
+
+body.mavuris-edit .me-nav a:hover,
+body.mavuris-edit .me-nav a:focus-visible {
+    color: #fff;
 }
 
 body.mavuris-edit .me-main {
@@ -451,6 +457,7 @@ body.mavuris-edit .me-detail-photo {
     }
 
     body.mavuris-edit .me-tools {
+        flex-wrap: wrap;
         gap: 5px;
         font-size: 10px;
     }
