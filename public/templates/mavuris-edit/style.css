@@ -209,9 +209,13 @@ body.mavuris-edit .me-contactbar {
 }
 
 body.mavuris-edit .me-header {
+    display: block;
     position: sticky;
     top: 0;
     z-index: 50;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
     background: rgba(255, 255, 255, .9);
     box-shadow: 0 10px 30px rgba(68, 30, 58, .08);
     -webkit-backdrop-filter: blur(18px);
@@ -219,16 +223,27 @@ body.mavuris-edit .me-header {
 }
 
 body.mavuris-edit .me-header-main {
-    gap: 22px;
+    grid-template-columns: minmax(210px, 1fr) minmax(280px, 440px) minmax(180px, auto);
+    gap: 18px;
+    min-height: 78px;
+    padding: 14px 5%;
 }
 
 body.mavuris-edit .me-brand {
     min-width: 0;
+    font-size: 24px;
+    line-height: 1.05;
+}
+
+body.mavuris-edit .me-brand img,
+body.mavuris-edit .me-brand-mark {
+    width: 40px;
+    height: 40px;
 }
 
 body.mavuris-edit .me-brand > span:last-child {
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
 }
 
 body.mavuris-edit .me-search {
@@ -262,6 +277,15 @@ body.mavuris-edit .me-tools a:hover {
 }
 
 body.mavuris-edit .me-nav {
+    width: 100%;
+    grid-area: auto;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    border-top: 0;
+    font-size: initial;
+    letter-spacing: normal;
+    text-transform: none;
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -272,7 +296,9 @@ body.mavuris-edit .me-nav::-webkit-scrollbar {
 
 body.mavuris-edit .me-nav a {
     flex: 0 0 auto;
+    padding: 11px 18px;
     color: #fff;
+    font-size: 11px;
     white-space: nowrap;
 }
 
@@ -438,6 +464,18 @@ body.mavuris-edit .me-contact-card {
 body.mavuris-edit .me-detail-photo {
     border-radius: 22px;
     box-shadow: var(--me-shadow);
+}
+
+@media (max-width: 1000px) {
+    body.mavuris-edit .me-header-main {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    body.mavuris-edit .me-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        order: 3;
+    }
 }
 
 @media (max-width: 1100px) {
