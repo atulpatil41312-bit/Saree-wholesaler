@@ -332,7 +332,7 @@ class Shop extends Model
         'template' => self::DEFAULT_TEMPLATE,
     ];
 
-    protected $fillable = ['user_id', 'name', 'slug', 'status', 'type', 'template', 'market_category', 'logo_path', 'banner_path', 'description', 'address', 'shop_number', 'opening_hours', 'phone', 'whatsapp', 'email', 'instagram_url', 'facebook_url', 'seo_title', 'seo_description', 'category_limit', 'product_limit', 'product_image_limit', 'approved_at', 'suspended_at', 'suspension_reason', 'storage_quota_bytes', 'storage_used_bytes'];
+    protected $fillable = ['user_id', 'name', 'slug', 'status', 'type', 'template', 'market_category', 'logo_path', 'banner_path', 'description', 'address', 'google_maps_url', 'shop_number', 'opening_hours', 'phone', 'whatsapp', 'email', 'instagram_url', 'facebook_url', 'seo_title', 'seo_description', 'category_limit', 'product_limit', 'product_image_limit', 'approved_at', 'suspended_at', 'suspension_reason', 'storage_quota_bytes', 'storage_used_bytes'];
 
     protected function casts(): array
     {

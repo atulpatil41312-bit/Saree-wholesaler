@@ -8,7 +8,6 @@
     $footerEmail = filter_var($shop->email ?? null, FILTER_VALIDATE_EMAIL) ? $shop->email : null;
     $footerInstagramUrl = filter_var($shop->instagram_url ?? null, FILTER_VALIDATE_URL) && in_array(parse_url($shop->instagram_url, PHP_URL_SCHEME), ['http', 'https'], true) ? $shop->instagram_url : null;
     $footerFacebookUrl = filter_var($shop->facebook_url ?? null, FILTER_VALIDATE_URL) && in_array(parse_url($shop->facebook_url, PHP_URL_SCHEME), ['http', 'https'], true) ? $shop->facebook_url : null;
-    $footerAddress = collect([$shop->shop_number, $shop->address])->filter(fn ($value): bool => filled($value))->implode(', ');
     $footerTagline ??= 'Beautiful sarees, thoughtfully presented for your next collection.';
     $footerCollectionLabel ??= 'Saree catalogue';
     $footerCollectionAnchor ??= 'collection';
@@ -61,12 +60,7 @@
                     ])
                 </div>
             @endif
-            @if ($footerAddress)
-                <p>{{ $footerAddress }}</p>
-            @endif
-            @if ($shop->opening_hours)
-                <p><strong>Hours</strong><br>{{ $shop->opening_hours }}</p>
-            @endif
+            @include('shop.partials.storefront-location', ['shop' => $shop])
             @if ($footerPhoneUrl)
                 <a href="{{ $footerPhoneUrl }}">{{ $shop->phone }}</a>
             @endif

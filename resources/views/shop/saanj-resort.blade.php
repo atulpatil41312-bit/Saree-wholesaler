@@ -103,7 +103,7 @@
         </div></section>
     </main>
 
-    <footer class="saanj-footer"><div class="saanj-container saanj-footer__inner"><div><a class="saanj-wordmark" href="{{ $shopUrl }}">SAANJ Resort</a><p>{{ $shop->name }} · Small-batch linen &amp; cotton resortwear</p></div><nav aria-label="Footer navigation"><a href="#categories">Categories</a><a href="#travel-edit">Travel edit</a><a href="#color-story">Color stories</a><a href="#for-boutiques">For boutiques</a></nav></div><div class="saanj-container saanj-footer__bottom"><span>© {{ now()->year }} {{ $shop->name }}. All rights reserved.</span><span>{{ $templateDetails['label'] ?? 'SAANJ Resort' }}</span><a href="{{ route('market.index') }}">Powered by WholeMarket ↗</a></div></footer>
+    <footer class="saanj-footer"><div class="saanj-container saanj-footer__inner"><div><a class="saanj-wordmark" href="{{ $shopUrl }}">SAANJ Resort</a><p>{{ $shop->name }} · Small-batch linen &amp; cotton resortwear</p>@include('shop.partials.storefront-location', ['shop' => $shop])</div><nav aria-label="Footer navigation"><a href="#categories">Categories</a><a href="#travel-edit">Travel edit</a><a href="#color-story">Color stories</a><a href="#for-boutiques">For boutiques</a></nav></div><div class="saanj-container saanj-footer__bottom"><span>© {{ now()->year }} {{ $shop->name }}. All rights reserved.</span><span>{{ $templateDetails['label'] ?? 'SAANJ Resort' }}</span><a href="{{ route('market.index') }}">Powered by WholeMarket ↗</a></div></footer>
 @endsection
 
 @push('scripts')

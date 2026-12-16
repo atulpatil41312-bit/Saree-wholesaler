@@ -268,6 +268,7 @@
             <div>
                 <a class="atelier-wordmark" href="{{ $shopUrl }}"><span class="atelier-wordmark__name">AAROHI</span><span class="atelier-wordmark__suffix">Atelier</span></a>
                 <p>{{ $shop->name }} · {{ $shop->address ?: 'Kala Ghoda, Mumbai & Civil Lines, Jaipur' }}</p>
+                @include('shop.partials.storefront-location', ['shop' => $shop])
             </div>
             <nav aria-label="Footer navigation"><a href="#collections">Collections</a><a href="#silhouettes">Silhouettes</a><a href="#craft">Craftsmanship</a><a href="#wholesale">Wholesale</a></nav>
         </div>

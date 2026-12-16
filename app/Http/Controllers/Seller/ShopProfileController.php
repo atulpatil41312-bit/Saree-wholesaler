@@ -50,6 +50,7 @@ class ShopProfileController extends Controller
             'market_category' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:5000'],
             'address' => ['nullable', 'string', 'max:500'],
+            'google_maps_url' => ['nullable', 'url', 'max:2048'],
             'shop_number' => ['nullable', 'string', 'max:100'],
             'opening_hours' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:32'],

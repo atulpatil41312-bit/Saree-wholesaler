@@ -263,6 +263,32 @@ class AuthenticationAndStorefrontTest extends TestCase
             ->assertSee('wm-contact-icon-facebook', false);
     }
 
+    public function test_shop_google_maps_link_is_saved_and_shown_on_the_storefront(): void
+    {
+        $seller = User::factory()->create(['role' => 'seller']);
+        $shop = Shop::factory()->for($seller)->active()->create([
+            'template' => Shop::DEFAULT_TEMPLATE,
+            'address' => '12 Silk Market, Surat',
+        ]);
+        $mapsUrl = 'https://maps.google.com/?q=12+Silk+Market+Surat';
+
+        $this->actingAs($seller)->put(route('seller.profile.update'), [
+            'name' => $shop->name,
+            'slug' => $shop->slug,
+            'address' => $shop->address,
+            'google_maps_url' => $mapsUrl,
+        ])->assertRedirect(route('seller.profile.edit'));
+
+        $shop->refresh();
+        $this->assertSame($mapsUrl, $shop->google_maps_url);
+
+        $this->get(route('shops.show', $shop))
+            ->assertOk()
+            ->assertSeeText('12 Silk Market, Surat')
+            ->assertSee('Open in Google Maps', false)
+            ->assertSee($mapsUrl, false);
+    }
+
     public function test_template_catalogue_paginates_large_collections(): void
     {
         $shop = Shop::factory()->active()->create(['template' => Shop::INDIGO_EDIT_TEMPLATE]);
