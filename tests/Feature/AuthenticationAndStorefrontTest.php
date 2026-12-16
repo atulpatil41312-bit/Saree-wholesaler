@@ -285,7 +285,7 @@ class AuthenticationAndStorefrontTest extends TestCase
         $this->get(route('shops.show', $shop))
             ->assertOk()
             ->assertSeeText('12 Silk Market, Surat')
-            ->assertSee('Open in Google Maps', false)
+            ->assertSee('View showroom location', false)
             ->assertSee($mapsUrl, false);
     }
 

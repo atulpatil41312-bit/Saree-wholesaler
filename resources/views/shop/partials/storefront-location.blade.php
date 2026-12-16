@@ -21,8 +21,9 @@
             <p class="wm-storefront-location__item"><strong>Hours</strong>{{ $shop->opening_hours }}</p>
         @endif
         @if ($locationMapUrl)
-            <a class="wm-storefront-location__map" href="{{ $locationMapUrl }}" target="_blank" rel="noopener noreferrer">
-                <span aria-hidden="true">↗</span> Open in Google Maps
+            <a class="wm-storefront-location__map" href="{{ $locationMapUrl }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ $shop->name }} showroom location on Google Maps" title="View on Google Maps">
+                <svg class="wm-storefront-location__map-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.12 7-12A7 7 0 1 0 5 9c0 5.88 7 12 7 12Z"/><circle cx="12" cy="9" r="2.25"/></svg>
+                <span>View showroom location</span>
             </a>
         @endif
     </div>

@@ -49,6 +49,17 @@
     transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
+.wm-storefront-location__map-icon {
+    fill: none;
+    flex: 0 0 auto;
+    height: 1.05em;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+    width: 1.05em;
+}
+
 .wm-storefront-location__map:hover,
 .wm-storefront-location__map:focus-visible {
     background: rgba(255, 255, 255, .12);
